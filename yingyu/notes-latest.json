@@ -1,8 +1,8 @@
 {
   "v": 1,
   "type": "fuxi-yingyu-notes",
-  "syncVer": 2,
-  "exportedAt": "2026-12-01T02:22:36.630Z",
+  "syncVer": 3,
+  "exportedAt": "2026-12-01T14:35:49.441Z",
   "notes": [
     {
       "id": "nmx3esyyq",
@@ -100,7 +100,7 @@
       "src": "",
       "audioUs": "https://ssl.gstatic.com/dictionary/static/sounds/20200429/enough--_us_1.mp3",
       "audioUk": "",
-      "tag": "天气预报",
+      "tag": "第2阶段",
       "mark": 0,
       "at": 1795781400462
     },
@@ -120,7 +120,7 @@
       "src": "",
       "audioUs": "https://ssl.gstatic.com/dictionary/static/sounds/oxford/outside--_us_1.mp3",
       "audioUk": "",
-      "tag": "天气预报",
+      "tag": "第2阶段",
       "mark": 0,
       "at": 1795656964454
     },
@@ -140,49 +140,9 @@
       "src": "",
       "audioUs": "https://ssl.gstatic.com/dictionary/static/sounds/20200429/anything--_us_1.mp3",
       "audioUk": "",
-      "tag": "天气预报",
+      "tag": "第2阶段",
       "mark": 0,
       "at": 1795656893991
-    },
-    {
-      "id": "nmwrb59vq",
-      "kind": "phrase",
-      "en": "",
-      "zh": "巴黎那边在下雨，对吧？",
-      "ipa": "",
-      "xieyin": "",
-      "pos": "",
-      "level": "",
-      "levelNote": "",
-      "reply": "it's rainy there in paris right?",
-      "explain": "",
-      "ex": "",
-      "src": "",
-      "audioUs": "https://dict.youdao.com/dictvoice?audio=it'srainythereinparisright&type=2",
-      "audioUk": "",
-      "tag": "语句",
-      "mark": 0,
-      "at": 1795319953478
-    },
-    {
-      "id": "nmwraolwx",
-      "kind": "phrase",
-      "en": "",
-      "zh": "那边又热又晴朗",
-      "ipa": "",
-      "xieyin": "",
-      "pos": "",
-      "level": "",
-      "levelNote": "",
-      "reply": "it'hot and sunny there",
-      "explain": "",
-      "ex": "",
-      "src": "",
-      "audioUs": "https://dict.youdao.com/dictvoice?audio=it'hotandsunnythere&type=2",
-      "audioUk": "",
-      "tag": "语句",
-      "mark": 0,
-      "at": 1795319175921
     },
     {
       "id": "nmwqhviih",
@@ -200,7 +160,7 @@
       "src": "",
       "audioUs": "https://ssl.gstatic.com/dictionary/static/sounds/20200429/again--_us_1.mp3",
       "audioUk": "",
-      "tag": "天气预报",
+      "tag": "第2阶段",
       "mark": 0,
       "at": 1795270789241
     },
@@ -220,7 +180,7 @@
       "src": "",
       "audioUs": "https://ssl.gstatic.com/dictionary/static/sounds/20200429/foggy--_us_1.mp3",
       "audioUk": "",
-      "tag": "天气预报",
+      "tag": "第2阶段",
       "mark": 0,
       "at": 1795319453469
     },
@@ -240,9 +200,9 @@
       "src": "",
       "audioUs": "https://ssl.gstatic.com/dictionary/static/sounds/20200429/cat--_us_1.mp3",
       "audioUk": "",
-      "tag": "小动物们",
+      "tag": "第1阶段",
       "mark": 0,
-      "at": 1794816072146
+      "at": 1796093377393
     },
     {
       "id": "nmwhev116",
@@ -260,7 +220,7 @@
       "src": "",
       "audioUs": "https://ssl.gstatic.com/dictionary/static/sounds/20200429/sweater--_us_1.mp3",
       "audioUk": "",
-      "tag": "天气预报",
+      "tag": "第2阶段",
       "mark": 0,
       "at": 1794721748628
     },
@@ -280,7 +240,7 @@
       "src": "",
       "audioUs": "https://ssl.gstatic.com/dictionary/static/sounds/20200429/scarf--_us_1.mp3",
       "audioUk": "",
-      "tag": "天气预报",
+      "tag": "第2阶段",
       "mark": 0,
       "at": 1794721243707
     },
@@ -300,7 +260,7 @@
       "src": "",
       "audioUs": "https://ssl.gstatic.com/dictionary/static/sounds/20200429/windy--_us_1.mp3",
       "audioUk": "",
-      "tag": "天气预报",
+      "tag": "第2阶段",
       "mark": 0,
       "at": 1794719635428
     },
@@ -320,9 +280,9 @@
       "src": "",
       "audioUs": "https://ssl.gstatic.com/dictionary/static/sounds/20200429/cloudy--_us_1.mp3",
       "audioUk": "",
-      "tag": "天气预报",
+      "tag": "第1阶段",
       "mark": 0,
-      "at": 1794719328782
+      "at": 1796093381234
     },
     {
       "id": "nmwfvm6e2",
@@ -340,7 +300,7 @@
       "src": "",
       "audioUs": "https://ssl.gstatic.com/dictionary/static/sounds/oxford/hat--_us_1.mp3",
       "audioUk": "",
-      "tag": "天气预报",
+      "tag": "第2阶段",
       "mark": 0,
       "at": 1794721987755
     },
@@ -360,7 +320,7 @@
       "src": "",
       "audioUs": "https://ssl.gstatic.com/dictionary/static/sounds/20200429/rainy--_us_1.mp3",
       "audioUk": "",
-      "tag": "天气预报",
+      "tag": "第2阶段",
       "mark": 0,
       "at": 1794744669989
     },
@@ -380,9 +340,9 @@
       "src": "",
       "audioUs": "https://ssl.gstatic.com/dictionary/static/sounds/20200429/dinner--_us_1.mp3",
       "audioUk": "",
-      "tag": "小学英语",
+      "tag": "第1阶段",
       "mark": 0,
-      "at": 1794626489801
+      "at": 1796093373337
     },
     {
       "id": "nmwfu6ybk",
@@ -400,9 +360,9 @@
       "src": "",
       "audioUs": "https://ssl.gstatic.com/dictionary/static/sounds/20200429/lunch--_us_1.mp3",
       "audioUk": "",
-      "tag": "小学英语",
+      "tag": "第1阶段",
       "mark": 0,
-      "at": 1794626410788
+      "at": 1796093371521
     },
     {
       "id": "nmwfu582t",
@@ -420,9 +380,9 @@
       "src": "",
       "audioUs": "https://ssl.gstatic.com/dictionary/static/sounds/20200429/breakfast--_us_1.mp3",
       "audioUk": "",
-      "tag": "小学英语",
+      "tag": "第1阶段",
       "mark": 0,
-      "at": 1794720410923
+      "at": 1796093375104
     },
     {
       "id": "nmwfu345g",
@@ -440,9 +400,9 @@
       "src": "",
       "audioUs": "https://ssl.gstatic.com/dictionary/static/sounds/20200429/carrot--_us_1.mp3",
       "audioUk": "",
-      "tag": "小学英语",
+      "tag": "第1阶段",
       "mark": 0,
-      "at": 1794626219381
+      "at": 1796093369810
     },
     {
       "id": "nmwftld5o",
@@ -460,9 +420,9 @@
       "src": "",
       "audioUs": "https://dictionary.cambridge.org/media/english/us_pron/f/fin/finge/finger.mp3",
       "audioUk": "",
-      "tag": "小学英语",
+      "tag": "第1阶段",
       "mark": 0,
-      "at": 1794625354722
+      "at": 1796093368299
     },
     {
       "id": "nmwftfl95",
@@ -480,9 +440,9 @@
       "src": "",
       "audioUs": "https://ssl.gstatic.com/dictionary/static/sounds/oxford/touch--_us_1.mp3",
       "audioUk": "",
-      "tag": "小学英语",
+      "tag": "第1阶段",
       "mark": 0,
-      "at": 1794625217930
+      "at": 1796093366689
     },
     {
       "id": "nmwft5ipw",
@@ -500,9 +460,9 @@
       "src": "",
       "audioUs": "https://ssl.gstatic.com/dictionary/static/sounds/20200429/mouth--_us_1.mp3",
       "audioUk": "",
-      "tag": "小学英语",
+      "tag": "第1阶段",
       "mark": 0,
-      "at": 1794625071050
+      "at": 1796093361034
     },
     {
       "id": "nmwfsoldy",
@@ -520,9 +480,9 @@
       "src": "",
       "audioUs": "https://ssl.gstatic.com/dictionary/static/sounds/20200429/ruler--_us_1.mp3",
       "audioUk": "",
-      "tag": "小学英语",
+      "tag": "第1阶段",
       "mark": 0,
-      "at": 1794624616194
+      "at": 1796093358810
     },
     {
       "id": "nmwfsjzre",
@@ -540,9 +500,9 @@
       "src": "",
       "audioUs": "https://ssl.gstatic.com/dictionary/static/sounds/20200429/pencil--_us_1.mp3",
       "audioUk": "",
-      "tag": "小学英语",
+      "tag": "第1阶段",
       "mark": 0,
-      "at": 1794624623135
+      "at": 1796093363266
     },
     {
       "id": "nmweyjq3m",
@@ -560,7 +520,7 @@
       "src": "",
       "audioUs": "https://dictionary.cambridge.org/media/english/us_pron/w/wea/weath/weather.mp3",
       "audioUk": "",
-      "tag": "天气预报",
+      "tag": "第2阶段",
       "mark": 0,
       "at": 1794744639114
     },
@@ -580,9 +540,9 @@
       "src": "",
       "audioUs": "https://dictionary.cambridge.org/media/english/us_pron/s/sun/sunny/sunny.mp3",
       "audioUk": "",
-      "tag": "天气预报",
+      "tag": "第1阶段",
       "mark": 0,
-      "at": 1794572962540
+      "at": 1796093395657
     },
     {
       "id": "nmwesgbqc",
@@ -600,9 +560,9 @@
       "src": "",
       "audioUs": "https://ssl.gstatic.com/dictionary/static/sounds/20200429/jacket--_us_1.mp3",
       "audioUk": "https://ssl.gstatic.com/dictionary/static/sounds/oxford/jacket--_gb_1.mp3",
-      "tag": "去旅行",
+      "tag": "第1阶段",
       "mark": 0,
-      "at": 1794562962276
+      "at": 1796093379073
     },
     {
       "id": "nmweppx2m",
@@ -620,9 +580,9 @@
       "src": "",
       "audioUs": "https://dictionary.cambridge.org/media/english/us_pron/s/sea/seat_/seat.mp3",
       "audioUk": "https://ssl.gstatic.com/dictionary/static/sounds/20200429/seat--_gb_1.mp3",
-      "tag": "去旅行",
+      "tag": "第1阶段",
       "mark": 0,
-      "at": 1794558393369
+      "at": 1796093355154
     },
     {
       "id": "nmweppa2l",
@@ -640,9 +600,9 @@
       "src": "",
       "audioUs": "https://ssl.gstatic.com/dictionary/static/sounds/20200429/gate--_us_1.mp3",
       "audioUk": "https://ssl.gstatic.com/dictionary/static/sounds/20200429/gate--_gb_1.mp3",
-      "tag": "去旅行",
+      "tag": "第1阶段",
       "mark": 0,
-      "at": 1794558341181
+      "at": 1796093356978
     },
     {
       "id": "nmwepoevh",
@@ -660,9 +620,9 @@
       "src": "",
       "audioUs": "https://dictionary.cambridge.org/media/english/us_pron/c/cus/custo/customs.mp3",
       "audioUk": "https://ssl.gstatic.com/dictionary/static/sounds/20200429/customs--_gb_1.mp3",
-      "tag": "去旅行",
+      "tag": "第1阶段",
       "mark": 0,
-      "at": 1794558406740
+      "at": 1796093364889
     },
     {
       "id": "nmweona2e",
@@ -680,9 +640,9 @@
       "src": "",
       "audioUs": "https://ssl.gstatic.com/dictionary/static/sounds/20200429/passport--_us_1.mp3",
       "audioUk": "https://ssl.gstatic.com/dictionary/static/sounds/20200429/passport--_gb_1.mp3",
-      "tag": "去旅行",
+      "tag": "第1阶段",
       "mark": 0,
-      "at": 1794558288725
+      "at": 1796093383097
     },
     {
       "id": "nmwemrolz",
@@ -700,18 +660,14 @@
       "src": "",
       "audioUs": "https://dictionary.cambridge.org/media/english/us_pron/t/tig/tiger/tiger.mp3",
       "audioUk": "https://ssl.gstatic.com/dictionary/static/sounds/20200429/tiger--_gb_1.mp3",
-      "tag": "小动物们",
+      "tag": "第1阶段",
       "mark": 0,
-      "at": 1794556742530
+      "at": 1796093385752
     }
   ],
   "tags": [
     "语句",
-    "其他",
-    "去旅行",
-    "天气预报",
-    "小动物们",
-    "小学英语",
-    "第2阶段"
+    "第2阶段",
+    "第1阶段"
   ]
 }
