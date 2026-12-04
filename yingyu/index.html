@@ -4,7 +4,8 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <title>小学英语</title>
-  <script>
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%27%20viewBox%3D%270%200%2032%2032%27%3E%3Crect%20width%3D%2732%27%20height%3D%2732%27%20rx%3D%277%27%20fill%3D%27%2316a34a%27%2F%3E%3Ctext%20x%3D%2716%27%20y%3D%2722%27%20text-anchor%3D%27middle%27%20font-size%3D%2715%27%20font-family%3D%27PingFang%20SC%2CHiragino%20Sans%20GB%2Csans-serif%27%20font-weight%3D%27700%27%20fill%3D%27white%27%3E%E5%B0%8F%3C%2Ftext%3E%3C%2Fsvg%3E" />
+<script>
     (function () {
       try {
         var t = localStorage.getItem("fuxi-yingyu-theme-v1") || "default";
@@ -278,9 +279,10 @@
     .theme-picker-overlay {
       position: fixed; inset: 0; z-index: 11000;
       background: rgba(10, 12, 24, 0.55);
-      display: flex; align-items: center; justify-content: center; padding: 24px;
+      display: none; align-items: center; justify-content: center; padding: 24px;
     }
-    .theme-picker-overlay[hidden] { display: none !important; }
+    .theme-picker-overlay:not([hidden]) { display: flex; }
+    .theme-picker-overlay[hidden] { display: none !important; pointer-events: none !important; }
     .theme-picker-dialog {
       width: 100%; max-width: 420px; padding: 22px 22px 18px;
       border-radius: var(--radius); background: var(--card);
@@ -382,8 +384,27 @@
     .nops { display: flex; gap: 6px; margin-top: 8px; flex-wrap: wrap; }
     .nops button { flex: 1; padding: 8px 6px; font-size: 0.88rem; min-width: 56px; }
     /* 横幅：短文案居中，长了铺满左起；喇叭钉右侧 */
-    .ncard-banner { padding: 8px 10px; cursor: pointer; user-select: none; }
+    .ncard-banner { padding: 8px 10px 8px 36px; cursor: pointer; user-select: none; position: relative; }
     .ncard-banner:active { transform: scale(0.997); }
+    .ncard-banner.is-dragging { opacity: 0.4; transition: none !important; pointer-events: none; }
+    body.is-note-drag { cursor: grabbing; user-select: none; -webkit-user-select: none; }
+    body.is-note-drag * { cursor: grabbing !important; }
+    .drag-handle {
+      position: absolute; left: 4px; top: 50%; transform: translateY(-50%);
+      width: 26px; height: 28px; padding: 0; margin: 0;
+      border: 1px solid var(--line); border-radius: 8px; background: #fff;
+      color: var(--muted); font-size: 0.85rem; font-weight: 900; line-height: 1;
+      cursor: grab; z-index: 2; touch-action: none;
+    }
+    .drag-handle:active { cursor: grabbing; }
+    .drag-handle:hover { color: var(--accent); border-color: var(--accent); background: var(--accent-soft); }
+    /* 拖到某标签上方：只换这一颗底色（目标变了才改 class，不卡） */
+    .chip.is-drop-hover, .sub-chip.is-drop-hover {
+      background: var(--accent) !important;
+      color: #fff !important;
+      border-color: var(--accent) !important;
+      border-style: solid !important;
+    }
     .nbanner-lite {
       position: relative; display: flex; align-items: center; justify-content: center;
       min-width: 0; min-height: 36px; padding-right: 44px; box-sizing: border-box;
@@ -397,9 +418,18 @@
       max-width: 30vw; overflow: hidden; text-overflow: ellipsis; white-space: nowrap;
     }
     .nbanner-lite .nmeta {
-      flex: 0 1 auto; min-width: 0; overflow-x: auto; white-space: nowrap;
-      -webkit-overflow-scrolling: touch; scrollbar-width: thin;
+      flex: 0 1 auto; min-width: 0; overflow: hidden; white-space: nowrap;
       font-size: 0.88rem; font-weight: 750; color: var(--ink);
+    }
+    .nbanner-lite .nmeta-scroll {
+      display: inline-block; white-space: nowrap; will-change: transform;
+    }
+    .nbanner-lite .nmeta.is-overflow .nmeta-scroll {
+      animation: nmeta-marquee 7.5s ease-in-out infinite alternate;
+    }
+    @keyframes nmeta-marquee {
+      0%, 12% { transform: translateX(0); }
+      88%, 100% { transform: translateX(var(--nmeta-shift, 0px)); }
     }
     .nbanner-lite .nmeta .k { color: var(--accent); font-weight: 800; }
     .nbanner-lite .nmeta .v { color: var(--ink); font-weight: 900; }
@@ -410,8 +440,17 @@
     .ncard.is-open { border-color: var(--accent); box-shadow: 0 0 0 1px var(--accent); }
     .ncard .fold-hint { margin: 0 0 6px; color: var(--muted); font-size: 0.78rem; font-weight: 650; }
     .play-rate {
-      flex: 0 0 auto; width: 4.2em; font: inherit; font-weight: 700; font-size: 0.78rem;
-      padding: 3px 2px 3px 5px; border-radius: 10px; border: 1px solid var(--line); background: #fff; color: var(--ink);
+      flex: 0 0 auto; min-width: 5.4em; width: auto;
+      font: inherit; font-weight: 700; font-size: 0.78rem; line-height: 1.2;
+      padding: 4px 20px 4px 8px; border-radius: 10px;
+      border: 1px solid var(--line); color: var(--ink);
+      /* 去掉系统外观，避免 Safari 窄框里文字和箭头叠成「双影」 */
+      appearance: none; -webkit-appearance: none;
+      background-color: #fff;
+      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='10' height='6' viewBox='0 0 10 6'%3E%3Cpath fill='%23666' d='M1 1l4 4 4-4'/%3E%3C/svg%3E");
+      background-repeat: no-repeat;
+      background-position: right 7px center;
+      background-size: 10px 6px;
     }
     .play-rate:disabled { opacity: 0.45; }
     .nempty { color: var(--muted); text-align: center; margin: 22px 0; }
@@ -423,16 +462,76 @@
     .note-tabs { display: flex; gap: 6px; margin-top: 4px; }
     .note-tabs .chip { flex: 1; text-align: center; }
     .hint-line { margin: 0; color: var(--muted); font-size: 0.82rem; font-weight: 600; }
-    .tag-rail {
-      display: flex; gap: 6px; overflow-x: auto; padding: 2px 0 6px;
-      -webkit-overflow-scrolling: touch; margin-top: 10px;
+    /* 大小标签吸顶：下滑列表时仍可拖上去归类 */
+    .note-tag-sticky {
+      position: sticky; top: 0; z-index: 8;
+      margin: 10px 0 6px; padding: 6px 0 4px;
+      background: var(--sticky);
+      border-bottom: 1px solid var(--line);
+      box-shadow: 0 6px 12px -8px rgba(0,0,0,.18);
     }
+    body.is-note-drag .note-tag-sticky { z-index: 30; }
+    .note-tag-sticky .note-drag-hint { display: none; }
+    .tag-rail {
+      display: flex; gap: 6px; overflow-x: auto; padding: 2px 0 4px;
+      -webkit-overflow-scrolling: touch; margin-top: 0;
+      /* 横滑保留，藏掉系统滚动条（mac 下像一条丑进度条） */
+      scrollbar-width: none;
+      -ms-overflow-style: none;
+    }
+    .tag-rail::-webkit-scrollbar { display: none; height: 0; }
     .tag-rail .chip { flex: 0 0 auto; white-space: nowrap; }
+    /* 小标签：嵌在大标签下，UI 刻意不同（浅底细边 + 圆形加号） */
+    .tag-sub-rail {
+      display: flex; align-items: center; gap: 6px; overflow-x: auto;
+      margin: 0 0 6px; padding: 6px 8px 6px 10px;
+      border-radius: 12px; border: 1px dashed var(--line);
+      background: var(--accent-soft);
+      -webkit-overflow-scrolling: touch;
+      scrollbar-width: none; -ms-overflow-style: none;
+    }
+    .tag-sub-rail::-webkit-scrollbar { display: none; height: 0; }
+    .tag-sub-rail[hidden] { display: none !important; }
+    .tag-sub-rail .tag-sub-label {
+      flex: 0 0 auto; font-size: 0.72rem; font-weight: 800; color: var(--muted);
+      letter-spacing: 0.02em; white-space: nowrap;
+    }
+    .tag-sub-rail .sub-chip {
+      flex: 0 0 auto; white-space: nowrap;
+      font: inherit; font-size: 0.8rem; font-weight: 750;
+      padding: 3px 10px; border-radius: 999px;
+      border: 1px solid var(--line);
+      background: #fff; color: var(--ink); cursor: pointer;
+    }
+    .tag-sub-rail .sub-chip.on {
+      background: var(--accent); color: #fff; border-color: var(--accent);
+    }
+    .tag-sub-rail .sub-chip.is-pin {
+      border-style: dashed; color: var(--muted); font-weight: 800;
+    }
+    .tag-sub-rail .sub-chip.is-pin.on {
+      color: #fff; border-style: solid;
+    }
+    .tag-sub-rail .sub-add {
+      flex: 0 0 auto; width: 28px; height: 28px; min-width: 28px; padding: 0;
+      border-radius: 50%; border: 1.5px dashed var(--accent);
+      background: #fff; color: var(--accent);
+      font-size: 1.1rem; font-weight: 800; line-height: 1; cursor: pointer;
+    }
+    .tag-sub-rail .sub-add:hover { background: var(--accent-soft); }
+    .tag-sub-rail .sub-new-input {
+      flex: 0 0 auto; width: 7.5em; min-width: 5em; max-width: 40vw;
+      font: inherit; font-size: 0.8rem; font-weight: 750;
+      padding: 4px 10px; border-radius: 999px;
+      border: 1.5px solid var(--accent); background: #fff; color: var(--ink);
+      outline: none;
+    }
     .tag-pick-overlay {
       position: fixed; inset: 0; z-index: 12000; background: rgba(10,12,24,.45);
-      display: flex; align-items: flex-end; justify-content: center; padding: 16px;
+      display: none; align-items: flex-end; justify-content: center; padding: 16px;
     }
-    .tag-pick-overlay[hidden] { display: none !important; }
+    .tag-pick-overlay:not([hidden]) { display: flex; }
+    .tag-pick-overlay[hidden] { display: none !important; pointer-events: none !important; }
     .tag-pick {
       width: 100%; max-width: 520px; background: var(--card); border: 1px solid var(--line);
       border-radius: 16px; border-bottom-width: 4px; padding: 14px; max-height: 70vh; overflow: auto;
@@ -555,6 +654,7 @@
     <textarea id="note-import-text" placeholder='{"v":1,"type":"fuxi-yingyu-notes",...}' spellcheck="false"></textarea>
     <div class="nrow">
       <button type="button" class="primary" id="note-import-apply">合并导入</button>
+      <button type="button" class="danger" id="note-import-replace-paste" title="用上面粘贴的 JSON 整份覆盖本机">粘贴覆盖</button>
       <button type="button" class="danger" id="note-cloud-replace" title="用仓库 notes-latest.json 整份覆盖本机">从云端覆盖</button>
       <button type="button" id="note-import-cancel">取消</button>
     </div>
@@ -612,7 +712,10 @@
       const STORE = "fuxi-yingyu-progress-v1";
       const NOTE_STORE = "fuxi-yingyu-notes-v1";
       const TAG_STORE = "fuxi-yingyu-note-tags-v1";
+      const SUBTAG_STORE = "fuxi-yingyu-note-subtags-v1";
       const FIXED_PHRASE_TAG = "语句";
+      const FIXED_UNCAT_SUB = "未分类"; // 本阶固定小标签：tag 空 = 未分类
+      const STAGE_COUNT = 10;
       const VIEW_STORE = "fuxi-yingyu-view";
       const RATE_STORE = "fuxi-yingyu-rate-v1";
       const POS_ZH = {
@@ -648,9 +751,13 @@
         return "notes";
       })();
       let notes = loadNotes();
-      let noteTags = loadTagNames();
+      let noteTags = loadTagNames(); // 兼容旧数据；词笔记改用 stage + 小标签
+      let noteSubTags = loadSubTagsByStage(); // { "1": ["天气"], ... }
       let noteQ = "";
-      let noteTagFilter = "all"; // 首次默认「全部」；null=收起, "all"=全部, 其它=标签名
+      // 大标签：null=收起, "all"=全部, "语句", "1"…"10"=阶N, "none"=未分阶
+      let noteTagFilter = "all";
+      // 小标签（仅大标签为阶N时）："all"=本阶全部, ""=无小标签, 其它=小标签名
+      let noteSubFilter = "all";
       let noteEditId = "";
       let notePanel = "word"; // word | phrase
       let noteRate = (function () {
@@ -799,6 +906,8 @@
       function normalizeNote(n) {
         const mark = n.mark === 1 || n.mark === 2 ? n.mark : 0;
         const kind = n.kind === "phrase" ? "phrase" : "word";
+        let stage = String(n.stage == null ? "" : n.stage).trim();
+        if (stage && !/^(?:[1-9]|10)$/.test(stage)) stage = "";
         return {
           id: String(n.id || ("n" + Math.random().toString(36).slice(2, 8))),
           kind: kind,
@@ -815,6 +924,7 @@
           src: String(n.src || ""),
           audioUs: String(n.audioUs || ""),
           audioUk: String(n.audioUk || ""),
+          stage: stage,
           tag: String(n.tag || ""),
           mark: mark,
           at: n.at || 0,
@@ -822,6 +932,34 @@
       }
       function saveNotes() {
         try { localStorage.setItem(NOTE_STORE, JSON.stringify(notes)); } catch (_) {}
+      }
+      function stageLabel(stage) {
+        const s = String(stage || "").trim();
+        return s ? ("阶" + s) : "";
+      }
+      function parseStageToken(name) {
+        const t = String(name || "").trim();
+        if (!t) return "";
+        let m = t.match(/^第\s*([1-9]|10)\s*阶段$/);
+        if (m) return m[1];
+        m = t.match(/^阶\s*([1-9]|10)$/);
+        if (m) return m[1];
+        m = t.match(/^xx\s*([1-9]|10)$/i);
+        if (m) return m[1];
+        m = t.match(/^S([1-9]|10)$/i);
+        if (m) return m[1];
+        if (/^(?:[1-9]|10)$/.test(t)) return t;
+        return "";
+      }
+      function notePlaceLabel(n) {
+        if (!n) return FIXED_UNCAT_SUB;
+        if (n.kind === "phrase" || n.tag === FIXED_PHRASE_TAG) return FIXED_PHRASE_TAG;
+        const st = stageLabel(n.stage);
+        const sub = effectiveSubTag(n);
+        if (st && sub) return st + " · " + sub;
+        if (st) return st + " · " + FIXED_UNCAT_SUB;
+        if (sub) return "未分阶 · " + sub;
+        return "未分阶";
       }
       function loadTagNames() {
         try {
@@ -835,160 +973,356 @@
       function saveTagNames() {
         try { localStorage.setItem(TAG_STORE, JSON.stringify(noteTags)); } catch (_) {}
       }
-      /** 保留用户排序：语句固定第一，其余按 noteTags 顺序，新出现的标签跟在末尾 */
-      function rebuildTagOrder() {
-        const known = {};
-        noteTags.forEach(function (t) { if (t) known[t] = 1; });
-        notes.forEach(function (n) { if (n.tag) known[n.tag] = 1; });
-        known[FIXED_PHRASE_TAG] = 1;
-        const ordered = [FIXED_PHRASE_TAG];
-        noteTags.forEach(function (t) {
-          if (!t || t === FIXED_PHRASE_TAG || !known[t]) return;
-          if (ordered.indexOf(t) < 0) ordered.push(t);
+      function emptySubTagMap() {
+        const m = {};
+        for (let i = 1; i <= STAGE_COUNT; i++) m[String(i)] = [];
+        return m;
+      }
+      function loadSubTagsByStage() {
+        const base = emptySubTagMap();
+        try {
+          const raw = JSON.parse(localStorage.getItem(SUBTAG_STORE) || "{}");
+          if (!raw || typeof raw !== "object") return base;
+          for (let i = 1; i <= STAGE_COUNT; i++) {
+            const k = String(i);
+            const arr = Array.isArray(raw[k]) ? raw[k] : [];
+            base[k] = arr.map(function (t) { return String(t || "").trim(); }).filter(Boolean);
+          }
+        } catch (_) {}
+        return base;
+      }
+      function saveSubTagsByStage() {
+        try { localStorage.setItem(SUBTAG_STORE, JSON.stringify(noteSubTags)); } catch (_) {}
+      }
+      /** 小标签有效值：阶名 / 「未分类」字面都当空（未分类） */
+      function effectiveSubTag(n) {
+        if (!n || n.kind === "phrase" || n.tag === FIXED_PHRASE_TAG) return "";
+        const t = String(n.tag || "").trim();
+        if (!t || t === FIXED_UNCAT_SUB || parseStageToken(t)) return "";
+        return t;
+      }
+      function migrateNotesToStages() {
+        let changed = false;
+        notes.forEach(function (n) {
+          if (!n || n.kind === "phrase") {
+            if (n && n.tag !== FIXED_PHRASE_TAG) {
+              n.tag = FIXED_PHRASE_TAG;
+              changed = true;
+            }
+            if (n && n.stage) {
+              n.stage = "";
+              changed = true;
+            }
+            return;
+          }
+          // 旧「第N阶段」/「阶N」写在 tag 上：有 stage 也要清掉，否则「未分类」永远算成 0
+          const fromTag = parseStageToken(n.tag);
+          if (fromTag) {
+            if (!/^(?:[1-9]|10)$/.test(String(n.stage || ""))) n.stage = fromTag;
+            n.tag = "";
+            changed = true;
+          } else if (String(n.tag || "").trim() === FIXED_UNCAT_SUB) {
+            n.tag = "";
+            changed = true;
+          } else if (n.tag === FIXED_PHRASE_TAG) {
+            n.tag = "";
+            changed = true;
+          }
         });
-        Object.keys(known).forEach(function (t) {
-          if (t !== FIXED_PHRASE_TAG && ordered.indexOf(t) < 0) ordered.push(t);
-        });
-        noteTags = ordered;
+        return changed;
+      }
+      function rebuildSubTagOrder() {
+        const map = emptySubTagMap();
+        for (let i = 1; i <= STAGE_COUNT; i++) {
+          const k = String(i);
+          const known = {};
+          (noteSubTags[k] || []).forEach(function (t) { if (t) known[t] = 1; });
+          notes.forEach(function (n) {
+            if (!n || n.kind === "phrase") return;
+            if (String(n.stage) !== k) return;
+            const t = effectiveSubTag(n);
+            if (t) known[t] = 1;
+          });
+          const ordered = [];
+          (noteSubTags[k] || []).forEach(function (t) {
+            if (t && known[t] && ordered.indexOf(t) < 0) ordered.push(t);
+          });
+          Object.keys(known).forEach(function (t) {
+            if (ordered.indexOf(t) < 0) ordered.push(t);
+          });
+          map[k] = ordered;
+        }
+        noteSubTags = map;
+        saveSubTagsByStage();
+        // 兼容旧 TAG_STORE：只保留语句 + 展平小标签名
+        const flat = [FIXED_PHRASE_TAG];
+        for (let i = 1; i <= STAGE_COUNT; i++) {
+          (noteSubTags[String(i)] || []).forEach(function (t) {
+            if (t && flat.indexOf(t) < 0) flat.push(t);
+          });
+        }
+        noteTags = flat;
         saveTagNames();
       }
       function allTagNames() {
-        rebuildTagOrder();
+        rebuildSubTagOrder();
         return noteTags.slice();
       }
+      function subTagsOf(stage) {
+        const k = String(stage || "").trim();
+        if (!k || !noteSubTags[k]) return [];
+        rebuildSubTagOrder();
+        return (noteSubTags[k] || []).slice();
+      }
+      function ensureSubTag(stage, name) {
+        const k = String(stage || "").trim();
+        const t = String(name || "").trim();
+        if (!k || !noteSubTags[k] || !t || t === FIXED_PHRASE_TAG || t === FIXED_UNCAT_SUB) return "";
+        if (noteSubTags[k].indexOf(t) < 0) {
+          noteSubTags[k].push(t);
+          rebuildSubTagOrder();
+        }
+        return t;
+      }
       function ensureTag(name) {
+        // 兼容旧调用：不再建顶级自由标签；语句除外
         const t = String(name || "").trim();
         if (!t) return "";
-        if (noteTags.indexOf(t) < 0) {
-          noteTags.push(t);
-          rebuildTagOrder();
+        if (t === FIXED_PHRASE_TAG) {
+          if (noteTags.indexOf(FIXED_PHRASE_TAG) < 0) {
+            noteTags.unshift(FIXED_PHRASE_TAG);
+            saveTagNames();
+          }
+          return FIXED_PHRASE_TAG;
         }
         return t;
       }
       function ensureBuiltinTags() {
-        rebuildTagOrder();
+        rebuildSubTagOrder();
       }
-      ensureBuiltinTags();
-      function renameTag(oldName, newName) {
+      function renameSubTag(stage, oldName, newName) {
+        const k = String(stage || "").trim();
         const from = String(oldName || "").trim();
         const to = String(newName || "").trim();
-        if (!from || !to) return false;
-        if (from === FIXED_PHRASE_TAG) {
-          toast("「语句」是固定标签，不能改名");
-          return false;
-        }
+        if (!k || !from || !to) return false;
         if (to === FIXED_PHRASE_TAG) {
-          toast("「语句」已占用，换个名字");
+          toast("「语句」已占用");
           return false;
         }
         if (from === to) return true;
-        if (noteTags.indexOf(to) >= 0 || notes.some(function (n) { return n.tag === to; })) {
-          toast("已有标签「" + to + "」");
+        const list = noteSubTags[k] || [];
+        if (list.indexOf(to) >= 0) {
+          toast("本阶已有「" + to + "」");
           return false;
         }
-        noteTags = noteTags.map(function (t) { return t === from ? to : t; });
-        let touched = 0;
+        noteSubTags[k] = list.map(function (t) { return t === from ? to : t; });
         notes.forEach(function (n) {
-          if (n.tag === from) {
+          if (String(n.stage) === k && n.tag === from) n.tag = to;
+        });
+        if (noteTagFilter === k && noteSubFilter === from) noteSubFilter = to;
+        rebuildSubTagOrder();
+        saveNotes();
+        return true;
+      }
+      function moveSubTag(stage, name, dir) {
+        const k = String(stage || "").trim();
+        const t = String(name || "").trim();
+        if (!k || !t) return false;
+        rebuildSubTagOrder();
+        const list = noteSubTags[k] || [];
+        const i = list.indexOf(t);
+        if (i < 0) return false;
+        const j = i + (dir < 0 ? -1 : 1);
+        if (j < 0 || j >= list.length) return false;
+        const tmp = list[i];
+        list[i] = list[j];
+        list[j] = tmp;
+        noteSubTags[k] = list;
+        saveSubTagsByStage();
+        return true;
+      }
+      function removeSubTag(stage, name) {
+        const k = String(stage || "").trim();
+        const t = String(name || "").trim();
+        if (!k || !t) return false;
+        noteSubTags[k] = (noteSubTags[k] || []).filter(function (x) { return x !== t; });
+        notes.forEach(function (n) {
+          if (String(n.stage) === k && n.tag === t) n.tag = "";
+        });
+        if (noteTagFilter === k && noteSubFilter === t) noteSubFilter = "all";
+        rebuildSubTagOrder();
+        saveNotes();
+        return true;
+      }
+      /** 同阶内：整段小标签并入另一个小标签（或并成「无小标签」to=""） */
+      function mergeSubTagInto(stage, fromName, toName) {
+        const k = String(stage || "").trim();
+        const from = String(fromName || "").trim();
+        const to = String(toName || "").trim();
+        if (!k || !from || from === to) return { ok: false, moved: 0 };
+        if (to) ensureSubTag(k, to);
+        let moved = 0;
+        notes.forEach(function (n) {
+          if (String(n.stage) === k && n.tag === from) {
             n.tag = to;
-            touched += 1;
+            moved += 1;
           }
         });
-        if (noteTagFilter === from) noteTagFilter = to;
-        rebuildTagOrder();
-        if (touched) saveNotes();
-        return true;
+        noteSubTags[k] = (noteSubTags[k] || []).filter(function (x) { return x !== from; });
+        if (noteTagFilter === k && noteSubFilter === from) noteSubFilter = to || "all";
+        rebuildSubTagOrder();
+        saveNotes();
+        return { ok: true, moved: moved, from: from, to: to };
       }
-      function moveTag(name, dir) {
-        const t = String(name || "").trim();
-        if (!t || t === FIXED_PHRASE_TAG) return false;
-        rebuildTagOrder();
-        const i = noteTags.indexOf(t);
-        if (i <= 0) return false; // 0 是语句
-        const j = dir < 0 ? i - 1 : i + 1;
-        if (j <= 0 || j >= noteTags.length) return false; // 不能越过语句
-        const tmp = noteTags[i];
-        noteTags[i] = noteTags[j];
-        noteTags[j] = tmp;
-        saveTagNames();
-        return true;
-      }
-      function removeTag(name) {
-        const t = String(name || "").trim();
-        if (!t) return false;
-        if (t === FIXED_PHRASE_TAG) {
-          toast("「语句」是固定标签，不能删");
-          return false;
+      function countByStage(stage) {
+        const k = String(stage || "");
+        if (k === "all") return notes.length;
+        if (k === FIXED_PHRASE_TAG || k === "语句") {
+          return notes.filter(function (n) {
+            return n.kind === "phrase" || n.tag === FIXED_PHRASE_TAG;
+          }).length;
         }
-        const before = noteTags.length;
-        noteTags = noteTags.filter(function (x) { return x !== t; });
-        let touched = 0;
+        if (k === "none") {
+          return notes.filter(function (n) {
+            return n.kind !== "phrase" && n.tag !== FIXED_PHRASE_TAG && !n.stage;
+          }).length;
+        }
+        return notes.filter(function (n) {
+          return n.kind !== "phrase" && String(n.stage) === k;
+        }).length;
+      }
+      function countBySub(stage, sub) {
+        const k = String(stage || "");
+        if (sub === "all") return countByStage(k);
+        const want = String(sub || "");
+        return notes.filter(function (n) {
+          if (n.kind === "phrase") return false;
+          if (String(n.stage) !== k) return false;
+          return effectiveSubTag(n) === want;
+        }).length;
+      }
+      /** 本阶：还没进过任何「真小标签」的词 → 收进未分类（tag 清空） */
+      function collectUncategorizedInStage(stage) {
+        const k = String(stage || "");
+        let found = 0;
+        let cleaned = 0;
+        if (!/^(?:[1-9]|10)$/.test(k)) return { found: 0, cleaned: 0 };
         notes.forEach(function (n) {
-          if (n.tag === t) {
+          if (!n || n.kind === "phrase") return;
+          if (String(n.stage) !== k) return;
+          if (effectiveSubTag(n)) return; // 已在家具等小标签里，不动
+          found += 1;
+          const raw = String(n.tag || "").trim();
+          if (raw) {
+            // 阶名残留 / 字面「未分类」等 → 清成空，归入未分类桶
             n.tag = "";
-            touched += 1;
+            cleaned += 1;
           }
         });
-        if (noteTags.length !== before) saveTagNames();
-        if (touched) saveNotes();
-        if (noteTagFilter === t) noteTagFilter = "all";
-        return true;
+        if (cleaned) saveNotes();
+        return { found: found, cleaned: cleaned };
       }
       function countByTag(tag) {
+        // 兼容旧调用
         if (tag === "all") return notes.length;
+        if (tag === FIXED_PHRASE_TAG) return countByStage(FIXED_PHRASE_TAG);
+        const st = parseStageToken(tag);
+        if (st) return countByStage(st);
         return notes.filter(function (n) { return n.tag === tag; }).length;
       }
+      // 启动时迁一次旧「第N阶段」→ 阶N
+      if (migrateNotesToStages()) saveNotes();
+      ensureBuiltinTags();
       function openTagManage() {
         const overlay = $("tag-pick-overlay");
         if (!overlay) return;
-        function paint() {
-          const tags = allTagNames();
+        let manageStage = (/^(?:[1-9]|10)$/.test(String(noteTagFilter)) ? String(noteTagFilter) : "1");
+        function paintStagePick() {
           let html = '<div class="tag-pick" role="dialog" aria-modal="true">';
-          html += "<h3>整理标签</h3>";
-          html += '<p class="hint-line">点名称改名 · 箭头调序 ·「语句」固定在全部后</p>';
-          html += '<div class="tag-manage-list">';
-          tags.forEach(function (t, idx) {
-            const pinned = t === FIXED_PHRASE_TAG;
-            const canUp = !pinned && idx > 1;
-            const canDown = !pinned && idx < tags.length - 1;
-            html += '<div class="tag-manage-row' + (pinned ? " is-pin" : "") + '" data-tag-row="' + escapeHtml(t) + '">';
-            html += '<button type="button" class="tm-main" data-tag-rename="' + escapeHtml(t) + '"' +
-              (pinned ? " disabled title=\"固定标签\"" : " title=\"点这里改名\"") + ">" +
-              '<span class="tm-name">' + escapeHtml(t) + (pinned ? " · 固定" : "") + "</span>" +
-              '<span class="tm-sub">' + countByTag(t) + " 条" + (pinned ? " · 不可改名删除" : "") + "</span>" +
-              "</button>";
-            html += '<div class="tm-ops">';
-            if (!pinned) {
-              html += '<button type="button" data-tag-up="' + escapeHtml(t) + '" title="上移"' +
-                (canUp ? "" : " disabled") + ">↑</button>";
-              html += '<button type="button" data-tag-down="' + escapeHtml(t) + '" title="下移"' +
-                (canDown ? "" : " disabled") + ">↓</button>";
-              html += '<button type="button" class="danger" data-tag-del="' + escapeHtml(t) + '" title="删除">删</button>';
-            }
-            html += "</div></div>";
-          });
-          html += "</div>";
-          html += '<div class="tag-actions"><button type="button" class="primary" data-pick-done>完成</button></div></div>';
+          html += "<h3>整理小标签</h3>";
+          html += '<p class="hint-line">大标签固定阶1～阶10 · 选一阶再整理里面的小标签</p>';
+          html += '<div class="tag-list">';
+          for (let i = 1; i <= STAGE_COUNT; i++) {
+            const k = String(i);
+            html += '<button type="button" data-manage-stage="' + k + '">' + stageLabel(k) +
+              " · " + countByStage(k) + " · 小标签 " + subTagsOf(k).length + "</button>";
+          }
+          html += '</div><div class="tag-actions"><button type="button" class="primary" data-pick-done>完成</button></div></div>';
           overlay.innerHTML = html;
           overlay.hidden = false;
           overlay.setAttribute("aria-hidden", "false");
-          overlay.onclick = function (ev) {
-            if (ev.target === overlay) finish();
-          };
+          overlay.onclick = function (ev) { if (ev.target === overlay) finish(); };
           const done = overlay.querySelector("[data-pick-done]");
           if (done) done.addEventListener("click", finish);
+          overlay.querySelectorAll("[data-manage-stage]").forEach(function (btn) {
+            btn.addEventListener("click", function (ev) {
+              ev.stopPropagation();
+              manageStage = btn.getAttribute("data-manage-stage");
+              paint();
+            });
+          });
+        }
+        function paint() {
+          const tags = subTagsOf(manageStage);
+          let html = '<div class="tag-pick" role="dialog" aria-modal="true">';
+          html += "<h3>" + escapeHtml(stageLabel(manageStage)) + " · 小标签</h3>";
+          html += '<p class="hint-line">改名 · 调序 · 并入 · 删</p>';
+          html += '<div class="tag-manage-list">';
+          if (!tags.length) {
+            html += '<p class="hint-line">本阶还没有小标签。存词时可新建，或点下面「+ 小标签」。</p>';
+          }
+          tags.forEach(function (t, idx) {
+            const canUp = idx > 0;
+            const canDown = idx < tags.length - 1;
+            html += '<div class="tag-manage-row" data-tag-row="' + escapeHtml(t) + '">';
+            html += '<button type="button" class="tm-main" data-tag-rename="' + escapeHtml(t) + '" title="点这里改名">' +
+              '<span class="tm-name">' + escapeHtml(t) + "</span>" +
+              '<span class="tm-sub">' + countBySub(manageStage, t) + " 条</span></button>";
+            html += '<div class="tm-ops">';
+            html += '<button type="button" data-tag-up="' + escapeHtml(t) + '" title="上移"' +
+              (canUp ? "" : " disabled") + ">↑</button>";
+            html += '<button type="button" data-tag-down="' + escapeHtml(t) + '" title="下移"' +
+              (canDown ? "" : " disabled") + ">↓</button>";
+            html += '<button type="button" data-tag-merge="' + escapeHtml(t) + '" title="并入其他小标签">并</button>';
+            html += '<button type="button" class="danger" data-tag-del="' + escapeHtml(t) + '" title="删除">删</button>';
+            html += "</div></div>";
+          });
+          html += "</div>";
+          html += '<div class="tag-actions">' +
+            '<button type="button" data-manage-back>换阶</button>' +
+            '<button type="button" data-sub-new>+ 小标签</button>' +
+            '<button type="button" class="primary" data-pick-done>完成</button></div></div>';
+          overlay.innerHTML = html;
+          overlay.hidden = false;
+          overlay.setAttribute("aria-hidden", "false");
+          overlay.onclick = function (ev) { if (ev.target === overlay) finish(); };
+          const done = overlay.querySelector("[data-pick-done]");
+          if (done) done.addEventListener("click", finish);
+          const back = overlay.querySelector("[data-manage-back]");
+          if (back) back.addEventListener("click", function (ev) {
+            ev.stopPropagation();
+            paintStagePick();
+          });
+          const neu = overlay.querySelector("[data-sub-new]");
+          if (neu) neu.addEventListener("click", function (ev) {
+            ev.stopPropagation();
+            const name = prompt(stageLabel(manageStage) + " · 新小标签：");
+            if (!name || !String(name).trim()) return;
+            ensureSubTag(manageStage, name);
+            toast("已建「" + String(name).trim() + "」");
+            paint();
+          });
           overlay.querySelectorAll("[data-tag-rename]").forEach(function (btn) {
             btn.addEventListener("click", function (ev) {
               ev.stopPropagation();
-              if (btn.disabled) return;
               const old = btn.getAttribute("data-tag-rename");
-              const next = prompt("重命名标签：", old);
+              const next = prompt("重命名小标签：", old);
               if (next == null) return;
               if (!String(next).trim()) {
                 toast("名字不能为空");
                 return;
               }
-              if (renameTag(old, next)) {
+              if (renameSubTag(manageStage, old, next)) {
                 toast("已改为「" + String(next).trim() + "」");
                 paint();
               }
@@ -997,23 +1331,65 @@
           overlay.querySelectorAll("[data-tag-up]").forEach(function (btn) {
             btn.addEventListener("click", function (ev) {
               ev.stopPropagation();
-              if (moveTag(btn.getAttribute("data-tag-up"), -1)) paint();
+              if (moveSubTag(manageStage, btn.getAttribute("data-tag-up"), -1)) paint();
             });
           });
           overlay.querySelectorAll("[data-tag-down]").forEach(function (btn) {
             btn.addEventListener("click", function (ev) {
               ev.stopPropagation();
-              if (moveTag(btn.getAttribute("data-tag-down"), 1)) paint();
+              if (moveSubTag(manageStage, btn.getAttribute("data-tag-down"), 1)) paint();
+            });
+          });
+          overlay.querySelectorAll("[data-tag-merge]").forEach(function (btn) {
+            btn.addEventListener("click", function (ev) {
+              ev.stopPropagation();
+              openMergeTargetPicker(btn.getAttribute("data-tag-merge"));
             });
           });
           overlay.querySelectorAll("[data-tag-del]").forEach(function (btn) {
             btn.addEventListener("click", function (ev) {
               ev.stopPropagation();
               const name = btn.getAttribute("data-tag-del");
-              const n = countByTag(name);
-              if (!confirm("删除标签「" + name + "」？" + (n ? "里面 " + n + " 条会变成未分类。" : ""))) return;
-              if (removeTag(name)) {
-                toast("已删标签「" + name + "」");
+              const n = countBySub(manageStage, name);
+              if (!confirm("删除小标签「" + name + "」？" + (n ? "里面 " + n + " 条会留在本阶（无小标签）。" : ""))) return;
+              if (removeSubTag(manageStage, name)) {
+                toast("已删「" + name + "」");
+                paint();
+              }
+            });
+          });
+        }
+        function openMergeTargetPicker(fromName) {
+          const from = String(fromName || "").trim();
+          if (!from) return;
+          const targets = subTagsOf(manageStage).filter(function (t) { return t !== from; });
+          const n = countBySub(manageStage, from);
+          let html = '<div class="tag-pick" role="dialog" aria-modal="true">';
+          html += "<h3>并入到…</h3>";
+          html += '<p class="hint-line">把「' + escapeHtml(from) + '」' + n + " 条迁走，原小标签删除</p>";
+          html += '<div class="tag-list">';
+          html += '<button type="button" data-merge-to="">本阶 · 无小标签</button>';
+          targets.forEach(function (t) {
+            html += '<button type="button" data-merge-to="' + escapeHtml(t) + '">' +
+              escapeHtml(t) + " · " + countBySub(manageStage, t) + "</button>";
+          });
+          html += '</div><div class="tag-actions"><button type="button" data-merge-back>返回</button></div></div>';
+          overlay.innerHTML = html;
+          overlay.onclick = function (ev) { if (ev.target === overlay) finish(); };
+          const back = overlay.querySelector("[data-merge-back]");
+          if (back) back.addEventListener("click", function (ev) {
+            ev.stopPropagation();
+            paint();
+          });
+          overlay.querySelectorAll("[data-merge-to]").forEach(function (btn) {
+            btn.addEventListener("click", function (ev) {
+              ev.stopPropagation();
+              const to = btn.getAttribute("data-merge-to") || "";
+              const toLabel = to || "无小标签";
+              if (!confirm("把「" + from + "」的 " + n + " 条并入「" + toLabel + "」？")) return;
+              const got = mergeSubTagInto(manageStage, from, to);
+              if (got.ok) {
+                toast("已并入「" + toLabel + "」· " + got.moved + " 条");
                 paint();
               }
             });
@@ -1027,26 +1403,14 @@
           paintTagRail();
           paintNoteList();
         }
-        paint();
+        if (/^(?:[1-9]|10)$/.test(String(noteTagFilter))) paint();
+        else paintStagePick();
       }
-      function pickTag(title) {
+      /** 选放置：{ stage, tag }；取消 null。语句请直接写死，不走这里。 */
+      function pickPlacement(title) {
         return new Promise(function (resolve) {
           const overlay = $("tag-pick-overlay");
-          if (!overlay) { resolve(""); return; }
-          const tags = allTagNames();
-          let html = '<div class="tag-pick" role="dialog" aria-modal="true">';
-          html += "<h3>" + escapeHtml(title || "存到哪个标签？") + "</h3>";
-          html += '<p class="hint-line">选已有标签，或自定义新名字</p><div class="tag-list">';
-          if (!tags.length) html += '<p class="hint-line">还没有标签，先自定义一个</p>';
-          tags.forEach(function (t) {
-            html += '<button type="button" data-pick-tag="' + escapeHtml(t) + '">' + escapeHtml(t) +
-              " · " + countByTag(t) + "</button>";
-          });
-          html += '<button type="button" class="primary" data-pick-tag="__custom__">自定义…</button>';
-          html += '</div><div class="tag-actions"><button type="button" data-pick-cancel>取消</button></div></div>';
-          overlay.innerHTML = html;
-          overlay.hidden = false;
-          overlay.setAttribute("aria-hidden", "false");
+          if (!overlay) { resolve(null); return; }
           function close(val) {
             overlay.hidden = true;
             overlay.setAttribute("aria-hidden", "true");
@@ -1054,21 +1418,78 @@
             overlay.onclick = null;
             resolve(val);
           }
-          overlay.onclick = function (ev) { if (ev.target === overlay) close(null); };
-          overlay.querySelectorAll("[data-pick-tag]").forEach(function (btn) {
-            btn.addEventListener("click", function () {
-              const v = btn.getAttribute("data-pick-tag");
-              if (v === "__custom__") {
-                const name = prompt("新标签名称：");
-                if (!name || !String(name).trim()) return;
-                close(ensureTag(name));
-                return;
-              }
-              close(ensureTag(v));
+          function paintStages() {
+            let html = '<div class="tag-pick" role="dialog" aria-modal="true">';
+            html += "<h3>" + escapeHtml(title || "存到哪一阶？") + "</h3>";
+            html += '<p class="hint-line">先选大标签阶1～阶10，再选小标签</p>';
+            html += '<div class="tag-list">';
+            for (let i = 1; i <= STAGE_COUNT; i++) {
+              const k = String(i);
+              html += '<button type="button" data-pick-stage="' + k + '">' + stageLabel(k) +
+                " · " + countByStage(k) + "</button>";
+            }
+            html += '</div><div class="tag-actions"><button type="button" data-pick-cancel>取消</button></div></div>';
+            overlay.innerHTML = html;
+            overlay.hidden = false;
+            overlay.setAttribute("aria-hidden", "false");
+            overlay.onclick = function (ev) { if (ev.target === overlay) close(null); };
+            overlay.querySelectorAll("[data-pick-stage]").forEach(function (btn) {
+              btn.addEventListener("click", function () {
+                paintSubs(btn.getAttribute("data-pick-stage"));
+              });
             });
-          });
-          const cancel = overlay.querySelector("[data-pick-cancel]");
-          if (cancel) cancel.addEventListener("click", function () { close(null); });
+            const cancel = overlay.querySelector("[data-pick-cancel]");
+            if (cancel) cancel.addEventListener("click", function () { close(null); });
+          }
+          function paintSubs(stage) {
+            const k = String(stage || "");
+            const tags = subTagsOf(k);
+            let html = '<div class="tag-pick" role="dialog" aria-modal="true">';
+            html += "<h3>" + escapeHtml(stageLabel(k)) + " · 小标签</h3>";
+            html += '<p class="hint-line">可先不套小标签，只放进这一阶</p>';
+            html += '<div class="tag-list">';
+            html += '<button type="button" class="primary" data-pick-sub="">本阶 · 无小标签 · ' +
+              countBySub(k, "") + "</button>";
+            tags.forEach(function (t) {
+              html += '<button type="button" data-pick-sub="' + escapeHtml(t) + '">' +
+                escapeHtml(t) + " · " + countBySub(k, t) + "</button>";
+            });
+            html += '<button type="button" data-pick-sub="__custom__">+ 新小标签…</button>';
+            html += '</div><div class="tag-actions">' +
+              '<button type="button" data-pick-back>换阶</button>' +
+              '<button type="button" data-pick-cancel>取消</button></div></div>';
+            overlay.innerHTML = html;
+            overlay.onclick = function (ev) { if (ev.target === overlay) close(null); };
+            const back = overlay.querySelector("[data-pick-back]");
+            if (back) back.addEventListener("click", paintStages);
+            const cancel = overlay.querySelector("[data-pick-cancel]");
+            if (cancel) cancel.addEventListener("click", function () { close(null); });
+            overlay.querySelectorAll("[data-pick-sub]").forEach(function (btn) {
+              btn.addEventListener("click", function () {
+                const v = btn.getAttribute("data-pick-sub");
+                if (v === "__custom__") {
+                  const name = prompt(stageLabel(k) + " · 新小标签：");
+                  if (!name || !String(name).trim()) return;
+                  const t = ensureSubTag(k, name);
+                  close({ stage: k, tag: t });
+                  return;
+                }
+                const t = v ? ensureSubTag(k, v) : "";
+                close({ stage: k, tag: t });
+              });
+            });
+          }
+          // 若当前就在某一阶，直接进小标签，少点一步
+          if (/^(?:[1-9]|10)$/.test(String(noteTagFilter))) paintSubs(String(noteTagFilter));
+          else paintStages();
+        });
+      }
+      /** 兼容旧调用：返回小标签名字符串；真正存盘请用 pickPlacement */
+      function pickTag(title) {
+        return pickPlacement(title).then(function (p) {
+          if (!p) return null;
+          // 无小标签必须是空串；勿回「阶N」（会污染 tag，导致未分类计数为 0）
+          return p.tag || "";
         });
       }
       function savePlayRate() {
@@ -1717,7 +2138,22 @@
         parts.push('<span class="k">中译：</span><span class="v">' + (zh ? escapeHtml(zh) : '<span class="empty">未填</span>') + "</span>");
         parts.push('<span class="sep">·</span>');
         parts.push('<span class="k">谐音：</span><span class="v">' + (xieyin ? escapeHtml(xieyin) : '<span class="empty">未填</span>') + "</span>");
-        return parts.join("");
+        return '<div class="nmeta-scroll">' + parts.join("") + "</div>";
+      }
+      /** 中译超长时自动左右滚，不露滚动条 */
+      function armBannerMetaMarquee(root) {
+        const scope = root || document;
+        scope.querySelectorAll(".nbanner-lite .nmeta").forEach(function (el) {
+          const inner = el.querySelector(".nmeta-scroll");
+          if (!inner) return;
+          el.classList.remove("is-overflow");
+          el.style.removeProperty("--nmeta-shift");
+          const need = inner.scrollWidth - el.clientWidth;
+          if (need > 4) {
+            el.style.setProperty("--nmeta-shift", (-need) + "px");
+            el.classList.add("is-overflow");
+          }
+        });
       }
       function setView(next) {
         view = next === "notes" || next === "lex" || next === "ipa" ? next : "notes";
@@ -1953,6 +2389,7 @@
           }
         });
         box.innerHTML = html;
+        armBannerMetaMarquee(box);
         bindLexCardActions(box);
       }
       function bindLexCardActions(box) {
@@ -1999,37 +2436,16 @@
             btn.textContent = "保存中…";
             try {
               const hit = await lookupWord(en);
-              const tag = await pickTag("「" + hit.en + "」存到哪个标签？");
-              if (tag == null) {
+              const place = await pickPlacement("「" + hit.en + "」存到哪？");
+              if (!place) {
                 btn.disabled = false;
                 btn.textContent = "加入笔记";
                 return;
               }
-              const existing = notes.find(function (n) {
-                return n.kind === "word" && n.en.toLowerCase() === String(hit.en).toLowerCase();
-              });
-              if (existing) {
-                ["zh", "ipa", "pos", "xieyin", "level", "levelNote", "audioUs", "audioUk"].forEach(function (k) {
-                  if (hit[k]) existing[k] = hit[k];
-                });
-                existing.tag = tag;
-                existing.at = Date.now();
-                saveNotes();
-                toast("已更新到「" + tag + "」");
-              } else {
-                notes.unshift(Object.assign({
-                  id: "n" + Date.now().toString(36),
-                  mark: 0,
-                  at: Date.now(),
-                  ex: "",
-                  reply: "",
-                  explain: "",
-                  tag: tag,
-                }, hit));
-                saveNotes();
-                toast("已保存到「" + tag + "」");
-              }
-              noteTagFilter = tag;
+              const how = saveLookupHit(hit, place);
+              toast(how === "updated"
+                ? ("已更新到「" + notePlaceLabel({ stage: place.stage, tag: place.tag || "", kind: "word" }) + "」")
+                : ("已保存到「" + notePlaceLabel({ stage: place.stage, tag: place.tag || "", kind: "word" }) + "」"));
             } catch (_) {
               toast("保存失败");
             }
@@ -2265,10 +2681,23 @@
       function noteShown() {
         if (noteTagFilter == null) return [];
         const q = noteQ.trim().toLowerCase();
+        const f = String(noteTagFilter);
         return notes.filter(function (n) {
-          if (noteTagFilter !== "all" && n.tag !== noteTagFilter) return false;
+          if (f === "all") {
+            // ok
+          } else if (f === FIXED_PHRASE_TAG) {
+            if (!(n.kind === "phrase" || n.tag === FIXED_PHRASE_TAG)) return false;
+          } else if (f === "none") {
+            if (n.kind === "phrase" || n.tag === FIXED_PHRASE_TAG || n.stage) return false;
+          } else if (/^(?:[1-9]|10)$/.test(f)) {
+            if (n.kind === "phrase" || String(n.stage) !== f) return false;
+            if (noteSubFilter !== "all" && effectiveSubTag(n) !== String(noteSubFilter)) return false;
+          } else if (n.tag !== f) {
+            return false;
+          }
           if (!q) return true;
-          return (n.en + " " + n.zh + " " + n.tag + " " + n.reply + " " + n.explain + " " + n.ex + " " + n.src + " " + n.pos)
+          return (n.en + " " + n.zh + " " + n.tag + " " + stageLabel(n.stage) + " " + n.reply + " " +
+            n.explain + " " + n.ex + " " + n.src + " " + n.pos)
             .toLowerCase().indexOf(q) >= 0;
         }).sort(function (a, b) { return (b.at || 0) - (a.at || 0); });
       }
@@ -2292,13 +2721,19 @@
             const n = notes.find(function (x) { return x.id === id; });
             if (!n || !field) return;
             if (field === "tag") {
-              const tag = await pickTag("「" + n.en + "」改到哪个标签？");
-              if (tag == null) return;
-              n.tag = tag;
+              if (n.kind === "phrase") {
+                toast("语句固定在「语句」");
+                return;
+              }
+              const place = await pickPlacement("「" + n.en + "」改到哪？");
+              if (!place) return;
+              n.stage = place.stage;
+              n.tag = place.tag || "";
+              if (n.tag) ensureSubTag(n.stage, n.tag);
               n.at = Date.now();
-              noteTagFilter = tag;
+              // 换标签不跟跳页签：继续停在当前筛选，方便批量挪词
               saveNotes();
-              toast("已改标签");
+              toast("已改到「" + notePlaceLabel(n) + "」");
               paintTagRail();
               paintNoteList();
               return;
@@ -2349,24 +2784,28 @@
         }
         const list = noteShown();
         if (!list.length) {
-          box.innerHTML = '<p class="nempty">' + (notes.length ? "这个标签下还没有词" : "还没有笔记。填英文点「查询」，选个标签存放。") + "</p>";
+          box.innerHTML = '<p class="nempty">' + (notes.length ? "这里还没有词" : "还没有笔记。填英文点「查询」，选阶1～阶10存放。") + "</p>";
           return;
         }
         let html = "";
         let audioFilled = false;
-        list.forEach(function (n) {
+        list.forEach(function (n, idx) {
           const speakEn = n.kind === "phrase" ? phraseSpeakText(n) : n.en;
           const us = speakEn ? noteUsAudio(n.kind === "phrase" ? { en: speakEn, audioUs: n.audioUs, kind: "word" } : n) : "";
           if (us && !n.audioUs && n.kind !== "phrase") {
             n.audioUs = us;
             audioFilled = true;
           }
-          if (us) warmUsAudio(us);
+          // 只预热前几条，拖拽归类后整表重绘时别一口气 new Audio
+          if (us && idx < 8) warmUsAudio(us);
           const hasReal = !!us && !!speakEn;
           const open = openNoteId === n.id;
           const titleText = n.kind === "phrase" ? phraseTitle(n) : n.en;
           if (!open) {
-            html += '<article class="ncard ncard-banner" data-note-toggle="' + n.id + '"><div class="nbanner-lite">';
+            html += '<article class="ncard ncard-banner" data-note-toggle="' + n.id + '">';
+            html += '<button type="button" class="drag-handle" data-drag-note="' +
+              escapeHtml(n.id) + '" title="拖到上方大小标签归类" aria-label="拖动归类">⠿</button>';
+            html += '<div class="nbanner-lite">';
             html += '<div class="nbanner-main">';
             html += '<b class="nword" title="' + escapeHtml(titleText) + '">' + escapeHtml(titleText) + "</b>";
             html += '<div class="nmeta">' + bannerMetaHtml(n.zh, n.kind === "phrase" ? "" : n.xieyin) + "</div>";
@@ -2394,12 +2833,12 @@
               '<path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path>' +
               "</svg></button></div>";
             if (n.kind === "phrase") {
-              html += editRow("标签：", "tag", n.tag || "未分类", false);
+              html += editRow("标签：", "tag", notePlaceLabel(n), false);
               html += editRow("问句/句子：", "en", n.en, false);
               html += editRow("回答：", "reply", n.reply, false);
               html += editRow("中译：", "zh", n.zh, true);
             } else {
-              html += editRow("标签：", "tag", n.tag || "未分类", false);
+              html += editRow("标签：", "tag", notePlaceLabel(n), false);
               html += '<div class="row row-dim"><span class="k">课本：</span>' +
                 (levelLabel(n) ? escapeHtml(levelLabel(n)) : '<span class="empty">未填</span>') + "</div>";
               html += editRow("类型：", "pos", n.pos, false);
@@ -2423,11 +2862,13 @@
         });
         if (audioFilled) saveNotes();
         box.innerHTML = html;
+        armBannerMetaMarquee(box);
         bindPlayRateSelects(box);
         bindNoteInlineEdit(box);
+        bindNoteDragHandles(box);
         box.querySelectorAll("[data-note-toggle]").forEach(function (card) {
           card.addEventListener("click", function (ev) {
-            if (ev.target.closest("[data-play],[data-edit],[data-del],[data-note-fold],[data-copy-en],[data-play-rate],.play-rate,.v-edit,button,select,a,input,textarea")) return;
+            if (ev.target.closest("[data-play],[data-edit],[data-del],[data-note-fold],[data-copy-en],[data-play-rate],[data-drag-note],.drag-handle,.play-rate,.v-edit,button,select,a,input,textarea")) return;
             const id = card.getAttribute("data-note-toggle");
             openNoteId = openNoteId === id ? "" : id;
             paintNoteList();
@@ -2493,13 +2934,15 @@
               render();
               return;
             }
-            const tag = await pickTag("「" + n.en + "」改到哪个标签？");
-            if (tag == null) return;
-            n.tag = tag;
+            const place = await pickPlacement("「" + n.en + "」改到哪？");
+            if (!place) return;
+            n.stage = place.stage;
+            n.tag = place.tag || "";
+            if (n.tag) ensureSubTag(n.stage, n.tag);
             n.at = Date.now();
-            noteTagFilter = tag;
+            // 换标签不跟跳页签：继续停在当前筛选，方便批量挪词
             saveNotes();
-            toast("已改到「" + tag + "」");
+            toast("已改到「" + notePlaceLabel(n) + "」");
             paintTagRail();
             paintNoteList();
           });
@@ -2518,41 +2961,325 @@
           });
         });
       }
+      function applyNoteDropTarget(noteId, drop) {
+        const n = notes.find(function (x) { return x.id === noteId; });
+        if (!n || !drop) return false;
+        if (n.kind === "phrase") {
+          if (drop.kind !== "phrase") {
+            toast("语句请拖到「语句」");
+            return false;
+          }
+          n.stage = "";
+          n.tag = FIXED_PHRASE_TAG;
+        } else {
+          if (drop.kind === "phrase") {
+            toast("单词请拖到阶或小标签");
+            return false;
+          }
+          if (drop.kind === "stage") {
+            n.stage = String(drop.stage || "");
+            n.tag = "";
+          } else if (drop.kind === "sub") {
+            n.stage = String(drop.stage || "");
+            const sub = String(drop.tag || "").trim();
+            // 拖到固定「未分类」→ 清小标签，仍留在本阶
+            n.tag = sub && sub !== FIXED_UNCAT_SUB ? ensureSubTag(n.stage, sub) : "";
+          } else if (drop.kind === "none") {
+            n.stage = "";
+          } else {
+            return false;
+          }
+        }
+        n.at = Date.now();
+        saveNotes();
+        // 归类不跟跳页签；指针拖放无系统飞回，可立刻重绘；钉住滚动别冲顶
+        const keepY = window.scrollY || 0;
+        paintTagRail();
+        paintNoteList();
+        try { window.scrollTo(0, keepY); } catch (_) {}
+        toast("已归到「" + notePlaceLabel(n) + "」");
+        return true;
+      }
+      let noteDropHoverEl = null;
+      function setNoteDropHover(el) {
+        if (noteDropHoverEl === el) return;
+        if (noteDropHoverEl) noteDropHoverEl.classList.remove("is-drop-hover");
+        noteDropHoverEl = el || null;
+        if (noteDropHoverEl) noteDropHoverEl.classList.add("is-drop-hover");
+      }
+      function clearNoteDragUi() {
+        document.body.classList.remove("is-note-drag");
+        setNoteDropHover(null);
+        document.querySelectorAll(".ncard-banner.is-dragging").forEach(function (el) {
+          el.classList.remove("is-dragging");
+        });
+      }
+      let notePtrDrag = null; // { id, pointerId, x, y, moved, scrollY }
+      function dropElFromPoint(x, y) {
+        const hit = document.elementFromPoint(x, y);
+        const el = hit && hit.closest ? hit.closest("[data-drop-kind]") : null;
+        return el && el.getAttribute("data-drop-kind") ? el : null;
+      }
+      function dropInfoFromEl(el) {
+        if (!el) return null;
+        const kind = el.getAttribute("data-drop-kind");
+        if (!kind) return null;
+        return {
+          kind: kind,
+          stage: el.getAttribute("data-drop-stage") || "",
+          tag: el.getAttribute("data-drop-tag") || "",
+        };
+      }
+      function endNotePtrDrag(ev, handle) {
+        if (!notePtrDrag) return;
+        if (ev && notePtrDrag.pointerId !== ev.pointerId) return;
+        const id = notePtrDrag.id;
+        const moved = notePtrDrag.moved;
+        const lockY = notePtrDrag.scrollY;
+        const x = ev ? ev.clientX : notePtrDrag.x;
+        const y = ev ? ev.clientY : notePtrDrag.y;
+        notePtrDrag = null;
+        try {
+          if (ev && handle && handle.releasePointerCapture) handle.releasePointerCapture(ev.pointerId);
+        } catch (_) {}
+        const dropEl = moved ? dropElFromPoint(x, y) : null;
+        const drop = dropInfoFromEl(dropEl);
+        clearNoteDragUi();
+        // 拖完把滚动钉回原处，避免贴顶/重绘把页面拽走
+        if (typeof lockY === "number" && Math.abs((window.scrollY || 0) - lockY) > 1) {
+          try { window.scrollTo(0, lockY); } catch (_) {}
+        }
+        if (!moved || !id || !drop) return;
+        applyNoteDropTarget(id, drop);
+      }
+      function bindNoteDragHandles(root) {
+        (root || document).querySelectorAll("[data-drag-note]").forEach(function (handle) {
+          handle.addEventListener("click", function (ev) { ev.stopPropagation(); });
+          // 不用 HTML5 DnD：系统飞回动画会空等 ~1s；改指针拖，松手立刻可点
+          handle.addEventListener("pointerdown", function (ev) {
+            if (ev.button != null && ev.button !== 0) return;
+            const id = handle.getAttribute("data-drag-note");
+            if (!id) return;
+            ev.preventDefault();
+            ev.stopPropagation();
+            notePtrDrag = {
+              id: id,
+              pointerId: ev.pointerId,
+              x: ev.clientX,
+              y: ev.clientY,
+              moved: false,
+              scrollY: window.scrollY || 0,
+            };
+            try { handle.setPointerCapture(ev.pointerId); } catch (_) {}
+            document.body.classList.add("is-note-drag");
+            const card = handle.closest(".ncard-banner");
+            if (card) card.classList.add("is-dragging");
+          });
+          handle.addEventListener("pointermove", function (ev) {
+            if (!notePtrDrag || notePtrDrag.pointerId !== ev.pointerId) return;
+            ev.preventDefault();
+            const dx = ev.clientX - notePtrDrag.x;
+            const dy = ev.clientY - notePtrDrag.y;
+            if (!notePtrDrag.moved && (dx * dx + dy * dy) > 25) notePtrDrag.moved = true;
+            // 标签已吸顶：拖的时候禁止贴边上滚/下滚（以前拖到标签区会整页冲顶）
+            if (typeof notePtrDrag.scrollY === "number" &&
+                Math.abs((window.scrollY || 0) - notePtrDrag.scrollY) > 1) {
+              try { window.scrollTo(0, notePtrDrag.scrollY); } catch (_) {}
+            }
+            // 手掌落在哪个标签上，只亮那一颗；走开就灭
+            if (notePtrDrag.moved) setNoteDropHover(dropElFromPoint(ev.clientX, ev.clientY));
+          }, { passive: false });
+          handle.addEventListener("pointerup", function (ev) { endNotePtrDrag(ev, handle); });
+          handle.addEventListener("pointercancel", function (ev) { endNotePtrDrag(ev, handle); });
+        });
+      }
+      function wireNoteDropTarget(el, drop) {
+        if (!el || !drop) return;
+        // 只打标记，松手时用 elementFromPoint 命中（无 HTML5 drop 事件）
+        el.setAttribute("data-drop-kind", drop.kind);
+        if (drop.stage != null && drop.stage !== "") el.setAttribute("data-drop-stage", String(drop.stage));
+        else el.removeAttribute("data-drop-stage");
+        if (drop.tag != null) el.setAttribute("data-drop-tag", String(drop.tag));
+        else el.removeAttribute("data-drop-tag");
+      }
       function paintTagRail() {
         const rail = $("note-tag-rail");
         if (!rail) return;
         ensureBuiltinTags();
-        // 横栏顺序：全部 → 按 noteTags（语句固定第一）→ +新标签 / 整理
-        const tags = allTagNames();
+        const noneN = countByStage("none");
         let html = '<button type="button" class="chip' + (noteTagFilter === "all" ? " on" : "") +
           '" data-tag-filter="all">全部 ' + notes.length + "</button>";
-        tags.forEach(function (t) {
-          html += '<button type="button" class="chip' + (noteTagFilter === t ? " on" : "") +
-            '" data-tag-filter="' + escapeHtml(t) + '">' + escapeHtml(t) + " " + countByTag(t) + "</button>";
-        });
-        html += '<button type="button" class="chip" id="btn-new-tag">+ 新标签</button>';
+        html += '<button type="button" class="chip' + (noteTagFilter === FIXED_PHRASE_TAG ? " on" : "") +
+          '" data-tag-filter="' + FIXED_PHRASE_TAG + '" data-drop-ready="phrase">' + FIXED_PHRASE_TAG + " " +
+          countByStage(FIXED_PHRASE_TAG) + "</button>";
+        for (let i = 1; i <= STAGE_COUNT; i++) {
+          const k = String(i);
+          html += '<button type="button" class="chip' + (noteTagFilter === k ? " on" : "") +
+            '" data-tag-filter="' + k + '" data-drop-ready="stage">' + stageLabel(k) + " " + countByStage(k) + "</button>";
+        }
+        if (noneN) {
+          html += '<button type="button" class="chip' + (noteTagFilter === "none" ? " on" : "") +
+            '" data-tag-filter="none" data-drop-ready="none">未分阶 ' + noneN + "</button>";
+        }
         html += '<button type="button" class="chip" id="btn-manage-tag">整理</button>';
         rail.innerHTML = html;
         rail.querySelectorAll("[data-tag-filter]").forEach(function (btn) {
           btn.addEventListener("click", function () {
+            if (document.body.classList.contains("is-note-drag")) return;
             const key = btn.getAttribute("data-tag-filter");
-            noteTagFilter = noteTagFilter === key ? null : key;
+            if (noteTagFilter === key) {
+              noteTagFilter = null;
+            } else {
+              noteTagFilter = key;
+              noteSubFilter = "all";
+            }
             paintTagRail();
             paintNoteList();
           });
-        });
-        const neu = $("btn-new-tag");
-        if (neu) neu.addEventListener("click", function () {
-          const name = prompt("新标签名称：");
-          if (!name || !String(name).trim()) return;
-          const t = ensureTag(name);
-          noteTagFilter = t;
-          paintTagRail();
-          paintNoteList();
-          toast("已建标签「" + t + "」");
+          const ready = btn.getAttribute("data-drop-ready");
+          if (ready === "phrase") wireNoteDropTarget(btn, { kind: "phrase" });
+          else if (ready === "stage") wireNoteDropTarget(btn, { kind: "stage", stage: btn.getAttribute("data-tag-filter") });
+          else if (ready === "none") wireNoteDropTarget(btn, { kind: "none" });
         });
         const manageBtn = $("btn-manage-tag");
         if (manageBtn) manageBtn.addEventListener("click", function () { openTagManage(); });
+        paintSubRail();
+      }
+      function paintSubRail() {
+        const rail = $("note-sub-rail");
+        if (!rail) return;
+        const stage = String(noteTagFilter || "");
+        if (!/^(?:[1-9]|10)$/.test(stage)) {
+          rail.hidden = true;
+          rail.innerHTML = "";
+          return;
+        }
+        rail.hidden = false;
+        // 用户自建小标签（排除阶名）；固定「未分类」单独钉在最前
+        const tags = subTagsOf(stage).filter(function (t) {
+          return !!String(t || "").trim() && !parseStageToken(t) && t !== FIXED_UNCAT_SUB;
+        });
+        // 若当前筛的是已清掉的自建名，回本阶全部；「未分类」用 "" 表示保留
+        if (noteSubFilter !== "all" && noteSubFilter !== "" && tags.indexOf(noteSubFilter) < 0) {
+          noteSubFilter = "all";
+        }
+        const uncatN = countBySub(stage, "");
+        let html = '<span class="tag-sub-label">└ 小标签</span>';
+        html += '<button type="button" class="sub-chip is-pin' + (noteSubFilter === "" ? " on" : "") +
+          '" data-uncat-collect="1" data-drop-kind="sub" title="点一下：扫本阶还没进小标签的词，收进未分类">' +
+          FIXED_UNCAT_SUB + '<span style="opacity:.75"> ' + uncatN + "</span></button>";
+        tags.forEach(function (t) {
+          html += '<button type="button" class="sub-chip' + (noteSubFilter === t ? " on" : "") +
+            '" data-sub-filter="' + escapeHtml(t) + '" data-drop-kind="sub">' + escapeHtml(t) +
+            '<span style="opacity:.75"> ' + countBySub(stage, t) + "</span></button>";
+        });
+        html += '<button type="button" class="sub-add" id="btn-new-sub" title="新建小标签">+</button>';
+        rail.innerHTML = html;
+        const uncatBtn = rail.querySelector("[data-uncat-collect]");
+        if (uncatBtn) {
+          wireNoteDropTarget(uncatBtn, { kind: "sub", stage: stage, tag: "" });
+          uncatBtn.addEventListener("click", function () {
+            if (document.body.classList.contains("is-note-drag")) return;
+            // 已在未分类筛选时再点 → 回到本阶全部
+            if (noteSubFilter === "") {
+              noteSubFilter = "all";
+              paintSubRail();
+              paintNoteList();
+              return;
+            }
+            const r = collectUncategorizedInStage(stage);
+            noteSubFilter = "";
+            paintSubRail();
+            paintNoteList();
+            if (!r.found) {
+              toast(stageLabel(stage) + " 没有未进小标签的词");
+            } else if (r.cleaned) {
+              toast("扫到 " + r.found + " 个未分类，已收进「未分类」（清理 " + r.cleaned + "）");
+            } else {
+              toast("扫到 " + r.found + " 个未进小标签，已归入「未分类」");
+            }
+          });
+        }
+        rail.querySelectorAll("[data-sub-filter]").forEach(function (btn) {
+          const subName = btn.getAttribute("data-sub-filter");
+          wireNoteDropTarget(btn, { kind: "sub", stage: stage, tag: subName || "" });
+          btn.addEventListener("click", function () {
+            if (document.body.classList.contains("is-note-drag")) return;
+            const key = subName == null ? "" : subName;
+            // 再点一下取消筛选 → 看本阶全部
+            noteSubFilter = (noteSubFilter === key) ? "all" : key;
+            paintSubRail();
+            paintNoteList();
+          });
+        });
+        const neu = $("btn-new-sub");
+        if (neu) neu.addEventListener("click", function () {
+          if (rail.querySelector(".sub-new-input")) return;
+          const input = document.createElement("input");
+          input.type = "text";
+          input.className = "sub-new-input";
+          input.placeholder = "小标签名";
+          input.setAttribute("aria-label", stageLabel(stage) + " 新小标签");
+          neu.replaceWith(input);
+          input.focus();
+          let done = false;
+          function finish(save) {
+            if (done) return;
+            done = true;
+            const name = String(input.value || "").trim();
+            if (!save || !name) {
+              paintSubRail();
+              return;
+            }
+            if (parseStageToken(name)) {
+              toast("别用阶名当小标签");
+              paintSubRail();
+              return;
+            }
+            if (FIXED_PHRASE_TAG === name || FIXED_UNCAT_SUB === name) {
+              toast("「" + name + "」已占用");
+              paintSubRail();
+              return;
+            }
+            const t = ensureSubTag(stage, name);
+            noteSubFilter = t;
+            paintTagRail();
+            paintNoteList();
+            toast("已建「" + t + "」");
+          }
+          input.addEventListener("keydown", function (ev) {
+            ev.stopPropagation();
+            if (ev.key === "Enter") {
+              ev.preventDefault();
+              finish(true);
+            } else if (ev.key === "Escape") {
+              ev.preventDefault();
+              finish(false);
+            }
+          });
+          // blur 延后：避免点别处时先拆 DOM 把那次点击吃掉，看起来像「点不了」
+          input.addEventListener("blur", function () {
+            setTimeout(function () {
+              finish(!!String(input.value || "").trim());
+            }, 0);
+          });
+          input.addEventListener("click", function (ev) { ev.stopPropagation(); });
+        });
+      }
+      function forceCloseBlockingOverlays() {
+        const pick = $("tag-pick-overlay");
+        if (pick) {
+          pick.hidden = true;
+          pick.setAttribute("aria-hidden", "true");
+          pick.innerHTML = "";
+          pick.onclick = null;
+        }
+        const theme = $("theme-picker-overlay");
+        if (theme) {
+          theme.hidden = true;
+          theme.setAttribute("aria-hidden", "true");
+        }
+        try { hideNoteSyncPanels(); } catch (_) {}
       }
       function readPhraseForm() {
         return {
@@ -2598,21 +3325,21 @@
         });
         if (dup && !noteEditId) {
           toast("已经记过了，可点标签里改");
-          noteTagFilter = dup.tag || "all";
+          noteTagFilter = dup.kind === "phrase" ? FIXED_PHRASE_TAG : (dup.stage || "all");
+          noteSubFilter = "all";
           render();
           return false;
         }
-        let tag;
         if (draft.kind === "phrase") {
-          // 语句默认进固定标签「语句」，不再弹选标签
-          tag = ensureTag(noteEditId && draft.tag ? draft.tag : FIXED_PHRASE_TAG);
-          if (!tag) tag = ensureTag(FIXED_PHRASE_TAG);
+          draft.stage = "";
+          draft.tag = FIXED_PHRASE_TAG;
         } else {
-          const picked = await pickTag(noteEditId ? "改存到哪个标签？" : "存到哪个标签？");
-          if (picked == null) return false;
-          tag = ensureTag(picked);
+          const place = await pickPlacement(noteEditId ? "改存到哪？" : "存到哪一阶？");
+          if (!place) return false;
+          draft.stage = place.stage;
+          draft.tag = place.tag || "";
+          if (draft.tag) ensureSubTag(draft.stage, draft.tag);
         }
-        draft.tag = tag;
         if (noteEditId) {
           const n = notes.find(function (x) { return x.id === noteEditId; });
           if (n) Object.keys(draft).forEach(function (k) { n[k] = draft[k]; });
@@ -2624,10 +3351,19 @@
           }, draft));
         }
         const edited = !!noteEditId;
+        const editId = noteEditId;
         noteEditId = "";
-        noteTagFilter = tag || "all";
+        const saved = editId
+          ? notes.find(function (x) { return x.id === editId; })
+          : notes[0];
+        if (draft.kind === "phrase") {
+          noteTagFilter = FIXED_PHRASE_TAG;
+        } else if (draft.stage) {
+          noteTagFilter = draft.stage;
+          noteSubFilter = draft.tag || "all";
+        }
         saveNotes();
-        toast(edited ? "已改" : "已保存到「" + tag + "」");
+        toast(edited ? "已改" : ("已保存到「" + notePlaceLabel(saved || draft) + "」"));
         render();
         return true;
       }
@@ -2637,7 +3373,10 @@
           .map(function (w) { return w.trim(); })
           .filter(Boolean);
       }
-      function saveLookupHit(hit, tag) {
+      function saveLookupHit(hit, place) {
+        const stage = place && place.stage ? String(place.stage) : "";
+        const tag = place && place.tag ? String(place.tag) : "";
+        if (tag) ensureSubTag(stage, tag);
         const existing = notes.find(function (n) {
           return n.kind === "word" && n.en.toLowerCase() === hit.en.toLowerCase();
         });
@@ -2647,13 +3386,15 @@
             existing[k] = hit[k];
           });
           if (hit.level) existing.level = hit.level;
+          existing.stage = stage;
           existing.tag = tag;
           existing.at = Date.now();
-          noteTagFilter = tag;
+          noteTagFilter = stage || "all";
+          noteSubFilter = tag || "all";
           saveNotes();
           return "updated";
         }
-        notes.unshift(Object.assign({
+        notes.unshift(Object.assign({}, hit, {
           id: "n" + Date.now().toString(36),
           mark: 0,
           at: Date.now(),
@@ -2661,9 +3402,11 @@
           ex: "",
           reply: "",
           explain: "",
+          stage: stage,
           tag: tag,
-        }, hit));
-        noteTagFilter = tag;
+        }));
+        noteTagFilter = stage || "all";
+        noteSubFilter = tag || "all";
         saveNotes();
         return "added";
       }
@@ -2690,21 +3433,22 @@
               toast("「" + en + "」查词失败，跳过");
               continue;
             }
-            if (btn) btn.textContent = "选标签 " + (i + 1) + "/" + words.length;
+            if (btn) btn.textContent = "选阶 " + (i + 1) + "/" + words.length;
             const title = words.length > 1
-              ? ("第" + (i + 1) + "/" + words.length + "个「" + hit.en + "」存到哪个标签？")
-              : ("「" + hit.en + "」存到哪个标签？");
-            const tag = await pickTag(title);
-            if (tag == null) {
+              ? ("第" + (i + 1) + "/" + words.length + "个「" + hit.en + "」存到哪？")
+              : ("「" + hit.en + "」存到哪？");
+            const place = await pickPlacement(title);
+            if (!place) {
               skipped++;
               toast("已跳过「" + hit.en + "」");
               continue;
             }
-            const how = saveLookupHit(hit, tag);
+            const how = saveLookupHit(hit, place);
+            const label = notePlaceLabel({ stage: place.stage, tag: place.tag || "", kind: "word" });
             ok++;
             toast(how === "updated"
-              ? ("已更新「" + hit.en + "」→「" + tag + "」")
-              : ("已保存「" + hit.en + "」→「" + tag + "」"));
+              ? ("已更新「" + hit.en + "」→「" + label + "」")
+              : ("已保存「" + hit.en + "」→「" + label + "」"));
           }
           if ($("nf-quick")) $("nf-quick").value = "";
           if (words.length > 1) {
@@ -2766,21 +3510,31 @@
           html += "</div></div>";
         } else {
           html += '<div class="nform">';
-          html += '<p class="hint-line">输完点「查询」才查。多个词用 + 连接，如 jacket+ticket，会挨个查、挨个选标签。</p>';
+          html += '<p class="hint-line">输完点「查询」。多个词用 + 连接；会挨个查，再选阶1～阶10和小标签。</p>';
           html += '<div class="nrow"><input id="nf-quick" placeholder="book 或 jacket+ticket" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" enterkeyhint="done" style="flex:2"><button type="button" class="primary" id="nf-join" style="flex:1">查询</button></div>';
           html += "</div>";
         }
 
+        html += '<div class="note-tag-sticky" id="note-tag-sticky">';
+        html += '<p class="note-drag-hint" hidden>拖到标签归类</p>';
         html += '<div class="tag-rail" id="note-tag-rail"></div>';
+        html += '<div class="tag-sub-rail" id="note-sub-rail" hidden></div>';
+        html += "</div>";
         html += '<input class="nsearch" id="note-q" placeholder="在当前展开的标签里搜" value="' + escapeHtml(noteQ) + '">';
         html += '<div id="note-list"></div>';
         html += '<details class="more" open><summary>笔记同步（同近代史作业页）</summary><div class="more-row">' +
           '<button type="button" id="note-btn-export">导出</button>' +
           '<button type="button" class="primary" id="note-btn-upload">上传</button>' +
-          '<button type="button" id="note-btn-import">导入</button></div>' +
+          '<button type="button" id="note-btn-import">导入</button>';
+        if (isLocalYingyuHost()) {
+          html += '<button type="button" id="note-btn-serve" title="检测/拉起本机 serve.py，稳定拉云">服务</button>';
+        }
+        html += '</div>' +
           '<p class="hint-line" style="margin-top:8px">本机同步版本 <b id="note-sync-ver-label">v' +
           readLocalSyncVer() + "</b> · 上传会 +1 写入仓库；另一端覆盖后应对上同一版本号</p>" +
-          '<p class="hint-line">导出文本/JSON · 上传 notes-latest.json · 「从云端覆盖」或合并导入</p></details>';
+          '<p class="hint-line">导出文本/JSON · 上传 notes-latest.json · 「从云端覆盖」或合并导入' +
+          (isLocalYingyuHost() ? " · 本地用「服务」起 http://127.0.0.1:18771" : "") +
+          "</p></details>";
         app.innerHTML = html;
         paintTagRail();
         paintNoteList();
@@ -2816,6 +3570,114 @@
         if (up) up.addEventListener("click", function () { onNoteCloudUploadClick(); });
         const im = $("note-btn-import");
         if (im) im.addEventListener("click", function () { toggleNoteImportPanel(); });
+        const sv = $("note-btn-serve");
+        if (sv) sv.addEventListener("click", function () { onYingyuServeClick(sv); });
+      }
+
+      const YINGYU_SERVE_ORIGIN = "http://127.0.0.1:18771";
+      function isLocalYingyuHost() {
+        // 线上 Pages 不显示「服务」；其余（file:// / 127.0.0.1 / 本机调试）都显示
+        const h = String(location.hostname || "");
+        if (/github\.io$/i.test(h)) return false;
+        if (/pages\.dev$/i.test(h)) return false;
+        return true;
+      }
+      function isOnYingyuServe() {
+        return location.protocol === "http:" &&
+          (location.hostname === "127.0.0.1" || location.hostname === "localhost") &&
+          String(location.port || "") === "18771";
+      }
+      async function pingYingyuServe(ms) {
+        const ctrl = typeof AbortController !== "undefined" ? new AbortController() : null;
+        const t = setTimeout(function () { try { if (ctrl) ctrl.abort(); } catch (_) {} }, ms || 900);
+        try {
+          const res = await fetch(YINGYU_SERVE_ORIGIN + "/api/ping?t=" + Date.now(), {
+            cache: "no-store",
+            signal: ctrl ? ctrl.signal : undefined,
+          });
+          clearTimeout(t);
+          if (!res.ok) return false;
+          const j = await res.json();
+          return !!(j && j.ok);
+        } catch (_) {
+          clearTimeout(t);
+          return false;
+        }
+      }
+      async function refreshYingyuServeCloud() {
+        const res = await fetch(YINGYU_SERVE_ORIGIN + "/api/refresh-cloud?t=" + Date.now(), {
+          method: "POST",
+          cache: "no-store",
+        });
+        if (!res.ok) throw new Error("http " + res.status);
+        return res.json();
+      }
+      function launchYingyuServeScript() {
+        // 1) 相对路径（file:// 打开本目录 index 时最稳）
+        // 2) 绝对路径兜底
+        const rel = (function () {
+          try { return new URL("scripts/start_yingyu.command", location.href).href; } catch (_) { return ""; }
+        })();
+        const abs = "file:///Users/admin/Downloads/daima/zidonghua1/tools/fuxi/yingyu/scripts/start_yingyu.command";
+        const hrefs = [rel, abs].filter(Boolean);
+        for (let i = 0; i < hrefs.length; i++) {
+          try {
+            const a = document.createElement("a");
+            a.href = hrefs[i];
+            a.target = "_blank";
+            a.rel = "noopener";
+            document.body.appendChild(a);
+            a.click();
+            a.remove();
+            return hrefs[i];
+          } catch (_) {}
+        }
+        return "";
+      }
+      async function waitYingyuServeUp(seconds) {
+        const n = Math.max(1, seconds || 12);
+        for (let i = 0; i < n; i++) {
+          if (await pingYingyuServe(700)) return true;
+          await new Promise(function (r) { setTimeout(r, 1000); });
+        }
+        return false;
+      }
+      async function onYingyuServeClick(btn) {
+        if (btn) btn.disabled = true;
+        try {
+          toast("检测本机服务…");
+          const up = await pingYingyuServe(1000);
+          if (up) {
+            try {
+              const info = await refreshYingyuServeCloud();
+              if (info && info.ok) {
+                toast("服务已在跑 · 已刷云端快照" +
+                  (info.syncVer != null ? (" v" + info.syncVer) : "") +
+                  (info.count != null ? (" · " + info.count + "条") : "") +
+                  " · 可点从云端覆盖");
+              } else {
+                toast("服务已在跑 · 外网刷快照失败，仍可用旧快照或粘贴覆盖");
+              }
+            } catch (_) {
+              toast("服务已在跑 · 可直接从云端覆盖");
+            }
+            if (!isOnYingyuServe()) {
+              location.href = YINGYU_SERVE_ORIGIN + "/?t=" + Date.now();
+            }
+            return;
+          }
+          toast("未检测到服务，正在拉起 serve.py…");
+          launchYingyuServeScript();
+          const ok = await waitYingyuServeUp(15);
+          if (ok) {
+            toast("本机服务已拉起，跳转稳定页");
+            location.href = YINGYU_SERVE_ORIGIN + "/?t=" + Date.now();
+            return;
+          }
+          toast("没拉起来：请双击 scripts/start_yingyu.command，或终端跑 python3 serve.py");
+        } finally {
+          if (btn) btn.disabled = false;
+        }
       }
 
       const GH_OWNER = "lvbaoguo";
@@ -2882,10 +3744,8 @@
         };
       }
       function buildNotesPayload(syncVer) {
+        rebuildSubTagOrder();
         const tags = allTagNames();
-        notes.forEach(function (n) {
-          if (n.tag && tags.indexOf(n.tag) < 0) tags.push(n.tag);
-        });
         const ver = syncVer != null ? syncVer : readLocalSyncVer();
         return {
           v: 1,
@@ -2894,7 +3754,22 @@
           exportedAt: new Date().toISOString(),
           notes: notes,
           tags: tags,
+          stages: noteSubTags,
         };
+      }
+      function absorbStagesPayload(raw) {
+        if (raw && raw.stages && typeof raw.stages === "object") {
+          const map = emptySubTagMap();
+          for (let i = 1; i <= STAGE_COUNT; i++) {
+            const k = String(i);
+            const arr = Array.isArray(raw.stages[k]) ? raw.stages[k] : [];
+            map[k] = arr.map(function (t) { return String(t || "").trim(); }).filter(Boolean);
+          }
+          noteSubTags = map;
+        }
+        if (migrateNotesToStages()) { /* old flat stage tags */ }
+        rebuildSubTagOrder();
+        saveSubTagsByStage();
       }
       function hideNoteSyncPanels() {
         const a = $("note-export-menu");
@@ -2980,7 +3855,10 @@
           throw new Error("bad payload");
         }
         const sum = notesPayloadSummary(raw);
-        syncLog("拉取成功", Object.assign({ summary: sum.summary + " · " + via }, sum));
+        const localHint = /notes-latest/i.test(String(via || ""))
+          ? " · 本机文件兜底（若条数不对，点「服务」刷快照后再覆盖）"
+          : "";
+        syncLog("拉取成功", Object.assign({ summary: sum.summary + " · " + via + localHint }, sum));
         return { raw: raw, url: via, summary: sum };
       }
       async function fetchCloudNotesViaApi(token) {
@@ -3001,36 +3879,41 @@
       }
       function cloudNotesFetchCandidates() {
         const t = String(Date.now());
-        // jsDelivr 国内常比 raw/Pages 通；raw 新；Pages 易缓存也易被墙
+        // 本机 Clash 下 jsDelivr 常挂、raw/Pages 反而通；优先 raw
         const list = [
-          CLOUD_NOTES_JSDELIVR + "?t=" + t,
           CLOUD_NOTES_RAW + "?t=" + t,
           CLOUD_NOTES_URL + "?t=" + t,
+          CLOUD_NOTES_JSDELIVR + "?t=" + t,
         ];
-        if (location.protocol !== "file:") {
-          try {
-            const url = new URL("notes-latest.json", location.href);
-            url.searchParams.set("t", t);
-            list.push(url.href);
-          } catch (_) {}
+        // 本机起服兜底：优先 cloud-snapshot（起服/「服务」会刷）；notes-latest.json 可能是旧文件勿抢先
+        if (location.protocol === "http:" || location.protocol === "https:") {
+          ["notes-latest.cloud-snapshot.json", "notes-latest.json"].forEach(function (name) {
+            try {
+              const url = new URL(name, location.href);
+              url.searchParams.set("t", t);
+              list.push(url.href);
+            } catch (_) {}
+          });
         }
         return list;
       }
       async function fetchCloudNotesJson() {
         let lastErr = null;
         const token = getNoteGhToken();
-        // 1) 有 Token：走 Contents API（和上传同一条路，比 raw/Pages 稳）
-        if (token) {
+        const isFile = location.protocol === "file:";
+        // file:// 开本地页时，带 Authorization 的 GitHub API 常被 CORS 直接 Failed to fetch
+        if (token && !isFile) {
           try {
             return await fetchCloudNotesViaApi(token);
           } catch (err) {
             lastErr = err;
             syncLog("API 拉取失败", { summary: String(err && err.message || err) });
           }
+        } else if (token && isFile) {
+          syncLog("跳过 API 拉取", { summary: "本地 file:// 页 Token API 易 CORS 失败，改试 raw / Pages" });
         } else {
-          syncLog("无 Token，跳过 API 拉取", { summary: "将试 jsDelivr / raw / Pages" });
+          syncLog("无 Token，跳过 API 拉取", { summary: "将试 raw / Pages / jsDelivr" });
         }
-        // 2) 公开 CDN / raw / Pages
         const urls = cloudNotesFetchCandidates();
         for (let i = 0; i < urls.length; i++) {
           const url = urls[i];
@@ -3051,12 +3934,12 @@
             const msg = String(err && err.message || err);
             syncLog("拉取异常", {
               summary: msg === "Failed to fetch"
-                ? "Failed to fetch（多半网络/代理不通 GitHub）"
+                ? "Failed to fetch（浏览器走系统代理时 jsDelivr 常挂；可改试 raw，或「粘贴覆盖」）"
                 : msg,
             });
           }
         }
-        const tip = "全部拉取失败。本机浏览器需能访问 GitHub 或 jsDelivr；可开系统代理，或先在手机导出 JSON 再「合并导入」。";
+        const tip = "全部拉取失败。可强刷后再点「从云端覆盖」；或把 JSON 粘进框点「粘贴覆盖」。";
         syncLog("拉取放弃", { summary: tip });
         throw lastErr || new Error(tip);
       }
@@ -3182,11 +4065,10 @@
       }
       function applyNotesMerge(raw) {
         if (!raw || raw.type !== "fuxi-yingyu-notes" || !Array.isArray(raw.notes)) throw new Error("bad");
-        if (Array.isArray(raw.tags)) raw.tags.forEach(function (t) { ensureTag(t); });
+        absorbStagesPayload(raw);
         raw.notes.forEach(function (n) {
-          if (!n || !n.en) return;
+          if (!n || !(n.en || n.reply || n.zh)) return;
           const item = normalizeNote(n);
-          if (item.tag) ensureTag(item.tag);
           const hit = notes.find(function (x) {
             return (item.id && x.id === item.id) ||
               (x.kind === item.kind && x.en.toLowerCase() === item.en.toLowerCase() &&
@@ -3202,15 +4084,24 @@
             notes.push(item);
           }
         });
+        if (migrateNotesToStages()) { /* */ }
+        notes.forEach(function (n) {
+          const t = effectiveSubTag(n);
+          if (n && n.kind !== "phrase" && n.stage && t) ensureSubTag(n.stage, t);
+        });
+        rebuildSubTagOrder();
         saveNotes();
       }
       function applyNotesReplace(raw) {
         if (!raw || raw.type !== "fuxi-yingyu-notes" || !Array.isArray(raw.notes)) throw new Error("bad");
-        notes = raw.notes.map(normalizeNote).filter(function (n) { return n.en; });
+        notes = raw.notes.map(normalizeNote).filter(function (n) {
+          return n.kind === "phrase" ? !!(n.en || n.reply || n.zh) : !!n.en;
+        });
         noteTags = [];
-        if (Array.isArray(raw.tags)) raw.tags.forEach(function (t) { ensureTag(t); });
-        notes.forEach(function (n) { if (n.tag) ensureTag(n.tag); });
+        noteSubTags = emptySubTagMap();
+        absorbStagesPayload(raw); // 内含 migrateNotesToStages
         noteTagFilter = "all";
+        noteSubFilter = "all";
         if (raw.syncVer != null) writeLocalSyncVer(raw.syncVer);
         saveNotes();
         syncLog("本机已替换", notesPayloadSummary({
@@ -3260,6 +4151,19 @@
             render();
           } catch (_) { toast("导入失败：请粘贴本页导出的笔记 JSON"); }
         });
+        const ip = $("note-import-replace-paste");
+        if (ip) ip.addEventListener("click", function () {
+          try {
+            const raw = JSON.parse(($("note-import-text") && $("note-import-text").value) || "");
+            if (!confirm("用粘贴的 JSON 整份覆盖本机？本机多出来的会丢。确定？")) return;
+            applyNotesReplace(raw);
+            hideNoteSyncPanels();
+            const sum = notesPayloadSummary(raw);
+            const verTxt = sum.syncVer != null ? ("v" + sum.syncVer + " · ") : "";
+            toast("已粘贴覆盖 · " + verTxt + sum.count + " 条");
+            render();
+          } catch (_) { toast("粘贴覆盖失败：先粘贴合法笔记 JSON"); }
+        });
         const ir = $("note-cloud-replace");
         if (ir) ir.addEventListener("click", async function () {
           if (!confirm("用云端 notes-latest.json 整份覆盖本机笔记？本机多出来的会丢。确定？")) return;
@@ -3275,8 +4179,8 @@
             const msg = String(err && err.message || err);
             syncLog("从云端覆盖失败", { summary: msg });
             toast(msg.indexOf("Failed to fetch") >= 0
-              ? "网络拉不到云端：开代理，或确认已存 Token 后再试"
-              : "拉取失败：看导入面板日志");
+              ? "浏览器拉不到云端：框里 ⌘V 后点「粘贴覆盖」"
+              : "拉取失败：看日志，或改用「粘贴覆盖」");
           }
         });
         const logClr = $("note-sync-log-clear");
@@ -3783,6 +4687,13 @@
       })();
 
       bindNoteSyncUiOnce();
+      forceCloseBlockingOverlays();
+      window.addEventListener("pageshow", function () { forceCloseBlockingOverlays(); });
+      document.addEventListener("keydown", function (e) {
+        if (e.key !== "Escape") return;
+        const pick = $("tag-pick-overlay");
+        if (pick && !pick.hidden) forceCloseBlockingOverlays();
+      });
       render();
       maybeSeedNotesFromCloud().then(function (ok) {
         if (ok && view === "notes") render();
