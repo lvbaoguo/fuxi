@@ -28,12 +28,53 @@ CLOUD_URLS = [
     "https://lvbaoguo.github.io/fuxi/yingyu/notes-latest.json",
     "https://cdn.jsdelivr.net/gh/lvbaoguo/fuxi@master/yingyu/notes-latest.json",
 ]
-PROXIES = [
-    os.environ.get("https_proxy") or os.environ.get("HTTPS_PROXY") or "",
-    "http://127.0.0.1:7897",
-    "http://127.0.0.1:7890",
-    "",
-]
+def _mac_system_http_proxy() -> str:
+    """读 macOS「系统代理」；Clash Verge 端口会变，勿写死。"""
+    import subprocess
+
+    for svc in ("Wi-Fi", "Ethernet", "USB 10/100/1000 LAN", "Thunderbolt Bridge"):
+        try:
+            out = subprocess.check_output(
+                ["networksetup", "-getwebproxy", svc],
+                text=True,
+                stderr=subprocess.DEVNULL,
+                timeout=2,
+            )
+        except Exception:
+            continue
+        info = {}
+        for line in out.splitlines():
+            if ":" in line:
+                k, v = line.split(":", 1)
+                info[k.strip()] = v.strip()
+        if info.get("Enabled") == "Yes" and info.get("Server") and info.get("Port") not in ("", "0"):
+            return f"http://{info['Server']}:{info['Port']}"
+    return ""
+
+
+def _proxy_candidates() -> list[str]:
+    seen = set()
+    out: list[str] = []
+    for p in (
+        os.environ.get("FUXI_HTTP_PROXY") or "",
+        os.environ.get("https_proxy") or os.environ.get("HTTPS_PROXY") or "",
+        os.environ.get("http_proxy") or os.environ.get("HTTP_PROXY") or "",
+        _mac_system_http_proxy(),
+        # 仅探测候选，不是固定官方口
+        "http://127.0.0.1:7897",
+        "http://127.0.0.1:7890",
+        "http://127.0.0.1:7891",
+        "",
+    ):
+        p = (p or "").strip()
+        if p in seen:
+            continue
+        seen.add(p)
+        out.append(p)
+    return out
+
+
+PROXIES = _proxy_candidates()
 
 
 def _fetch(url: str, proxy: str) -> bytes | None:

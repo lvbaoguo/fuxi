@@ -25,7 +25,44 @@ ROOT = pathlib.Path(__file__).resolve().parents[1]
 OUT_JSON = ROOT / "audio-us.json"
 OUT_JS = ROOT / "lexicon-audio.js"
 PROGRESS = ROOT / "scripts" / "_audio_probe_progress.json"
-PROXY = "http://127.0.0.1:7890"
+def _detect_proxy() -> str:
+    import os
+    import subprocess
+
+    for key in ("FUXI_HTTP_PROXY", "HTTPS_PROXY", "https_proxy", "HTTP_PROXY", "http_proxy"):
+        v = (os.environ.get(key) or "").strip()
+        if v and not v.startswith("socks"):
+            return v
+    for svc in ("Wi-Fi", "Ethernet"):
+        try:
+            out = subprocess.check_output(
+                ["networksetup", "-getwebproxy", svc],
+                text=True,
+                stderr=subprocess.DEVNULL,
+                timeout=2,
+            )
+        except Exception:
+            continue
+        info = {}
+        for line in out.splitlines():
+            if ":" in line:
+                k, val = line.split(":", 1)
+                info[k.strip()] = val.strip()
+        if info.get("Enabled") == "Yes" and info.get("Server") and info.get("Port") not in ("", "0"):
+            return f"http://{info['Server']}:{info['Port']}"
+    # 候选探测：端口随 Clash 变，谁在听用谁
+    import socket
+
+    for port in (7897, 7890, 7891, 1087, 10809):
+        try:
+            with socket.create_connection(("127.0.0.1", port), timeout=0.25):
+                return f"http://127.0.0.1:{port}"
+        except OSError:
+            continue
+    return ""
+
+
+PROXY = _detect_proxy()
 UA = "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 Chrome/120.0.0.0 Safari/537.36"
 WORKERS = 20
 TIMEOUT_FAST = 6
