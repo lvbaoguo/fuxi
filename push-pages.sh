@@ -7,9 +7,9 @@
 #   ./push-pages.sh --check      # 只检查线上，不推
 #
 # 代理（推 GitHub 更快/更稳）：
-#   先开 Clash Party「系统代理」；脚本会自动用 127.0.0.1:7890 等本地端口给 git。
-#   自定义：FUXI_HTTP_PROXY=http://127.0.0.1:端口 ./push-pages.sh
-#   这和「换新加坡/日本节点」不是一回事——节点在 Clash「代理组」里选；这里是让 git 走 Clash。
+#   先开 Clash Verge「系统代理」；端口随客户端变（7897/7890/…），脚本自动探测，勿写死。
+#   探测顺序：FUXI_HTTP_PROXY → HTTPS_PROXY/https_proxy → macOS 系统代理 → 本机常见端口探测。
+#   这和「换台湾/日本节点」不是一回事——节点在 Clash「代理组」里选；这里是让 git 走本机入站。
 #
 # 硬规则：整次 push 总预算 60 秒，超时立刻放弃（不长轮询）。
 set -euo pipefail
@@ -87,19 +87,58 @@ run_with_budget() {
   return $?
 }
 
-# 本机 Clash / mihomo 常见本地端口；可用 FUXI_HTTP_PROXY=http://127.0.0.1:xxxx 覆盖
+# 本机 Clash / mihomo 入站：端口不固定，禁止写死某一个
+_mac_system_http_proxy() {
+  local svc port server
+  for svc in "Wi-Fi" "Ethernet" "USB 10/100/1000 LAN" "Thunderbolt Bridge"; do
+    server="$(networksetup -getwebproxy "$svc" 2>/dev/null | awk -F': ' '/^Server:/{print $2}')"
+    port="$(networksetup -getwebproxy "$svc" 2>/dev/null | awk -F': ' '/^Port:/{print $2}')"
+    enabled="$(networksetup -getwebproxy "$svc" 2>/dev/null | awk -F': ' '/^Enabled:/{print $2}')"
+    if [[ "${enabled}" == "Yes" && -n "$server" && -n "$port" && "$port" != "0" ]]; then
+      printf 'http://%s:%s\n' "$server" "$port"
+      return 0
+    fi
+  done
+  return 1
+}
+
+_proxy_alive() {
+  local cand=$1
+  curl -sS -o /dev/null --max-time 1 -x "$cand" https://api.github.com/ >/dev/null 2>&1
+}
+
 detect_local_proxy() {
-  if [[ -n "${FUXI_HTTP_PROXY:-}" ]]; then
-    printf '%s\n' "$FUXI_HTTP_PROXY"
-    return 0
-  fi
   local cand
   for cand in \
-    "http://127.0.0.1:7890" \
+    "${FUXI_HTTP_PROXY:-}" \
+    "${HTTPS_PROXY:-}" \
+    "${https_proxy:-}" \
+    "${HTTP_PROXY:-}" \
+    "${http_proxy:-}"; do
+    cand="$(printf '%s' "$cand" | tr -d '\r' | sed 's/[[:space:]]*$//')"
+    [[ -z "$cand" ]] && continue
+    # socks 先跳过：git http.proxy 对 socks 支持因版本而异，优先 http 入站
+    [[ "$cand" == socks* ]] && continue
+    if _proxy_alive "$cand"; then
+      printf '%s\n' "$cand"
+      return 0
+    fi
+  done
+  if cand="$(_mac_system_http_proxy)"; then
+    if _proxy_alive "$cand"; then
+      printf '%s\n' "$cand"
+      return 0
+    fi
+  fi
+  # 仅作探测候选，不是「官方端口」
+  for cand in \
     "http://127.0.0.1:7897" \
+    "http://127.0.0.1:7890" \
+    "http://127.0.0.1:7891" \
     "http://127.0.0.1:9191" \
-    "http://127.0.0.1:1087"; do
-    if curl -sS -o /dev/null --max-time 1 -x "$cand" https://api.github.com/ >/dev/null 2>&1; then
+    "http://127.0.0.1:1087" \
+    "http://127.0.0.1:10809"; do
+    if _proxy_alive "$cand"; then
       printf '%s\n' "$cand"
       return 0
     fi
@@ -122,7 +161,7 @@ do_push() {
     log "[proxy] git push 走本机代理 $proxy（只影响这次推送，不是换节点国家）"
     gitcfg+=(-c "http.proxy=$proxy" -c "https.proxy=$proxy")
   else
-    log "[proxy] 未检测到本机代理；请开 Clash「系统代理」，或 export FUXI_HTTP_PROXY=http://127.0.0.1:7890"
+    log "[proxy] 未检测到本机代理；请开 Clash「系统代理」（端口随客户端变，脚本会自探），或 export FUXI_HTTP_PROXY=http://127.0.0.1:<实际端口>"
   fi
 
   while true; do
