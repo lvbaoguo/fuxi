@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-  <title>小学英语</title>
+  <title>英语</title>
   <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%27%20viewBox%3D%270%200%2032%2032%27%3E%3Crect%20width%3D%2732%27%20height%3D%2732%27%20rx%3D%277%27%20fill%3D%27%2316a34a%27%2F%3E%3Ctext%20x%3D%2716%27%20y%3D%2722%27%20text-anchor%3D%27middle%27%20font-size%3D%2715%27%20font-family%3D%27PingFang%20SC%2CHiragino%20Sans%20GB%2Csans-serif%27%20font-weight%3D%27700%27%20fill%3D%27white%27%3E%E5%B0%8F%3C%2Ftext%3E%3C%2Fsvg%3E" />
 <script>
     (function () {
@@ -528,19 +528,28 @@
     }
     .tag-pick-overlay {
       position: fixed; inset: 0; z-index: 12000; background: rgba(10,12,24,.45);
-      display: none; align-items: flex-end; justify-content: center; padding: 16px;
+      display: none; align-items: center; justify-content: center;
+      padding: 12px; padding-bottom: max(12px, env(safe-area-inset-bottom));
     }
     .tag-pick-overlay:not([hidden]) { display: flex; }
     .tag-pick-overlay[hidden] { display: none !important; pointer-events: none !important; }
     .tag-pick {
       width: 100%; max-width: 520px; background: var(--card); border: 1px solid var(--line);
-      border-radius: 16px; border-bottom-width: 4px; padding: 14px; max-height: 70vh; overflow: auto;
+      border-radius: 16px; border-bottom-width: 4px; padding: 14px;
+      max-height: min(78vh, 640px); overflow: hidden;
+      display: flex; flex-direction: column;
     }
-    .tag-pick h3 { margin: 0 0 6px; font-size: 1.05rem; }
-    .tag-pick .hint-line { margin-bottom: 10px; }
-    .tag-pick .tag-list { display: flex; flex-direction: column; gap: 8px; }
+    .tag-pick h3 { margin: 0 0 6px; font-size: 1.05rem; flex: 0 0 auto; }
+    .tag-pick .hint-line { margin-bottom: 10px; flex: 0 0 auto; }
+    .tag-pick .tag-list {
+      display: flex; flex-direction: column; gap: 8px;
+      overflow: auto; -webkit-overflow-scrolling: touch; min-height: 0; flex: 1 1 auto;
+    }
+    .tag-pick .tag-list.is-stages {
+      display: grid; grid-template-columns: 1fr 1fr; gap: 8px;
+    }
     .tag-pick .tag-list button { width: 100%; justify-content: flex-start; }
-    .tag-pick .tag-actions { display: flex; gap: 8px; margin-top: 10px; }
+    .tag-pick .tag-actions { display: flex; gap: 8px; margin-top: 10px; flex: 0 0 auto; }
     .tag-pick .tag-actions button { flex: 1; }
     .tag-pick .tag-list button.danger,
     .tag-pick button.danger {
@@ -1406,23 +1415,36 @@
         if (/^(?:[1-9]|10)$/.test(String(noteTagFilter))) paint();
         else paintStagePick();
       }
+      let tagPickCloser = null;
+      function dismissTagPick(val) {
+        const fn = tagPickCloser;
+        tagPickCloser = null;
+        if (typeof fn === "function") fn(val);
+      }
       /** 选放置：{ stage, tag }；取消 null。语句请直接写死，不走这里。 */
       function pickPlacement(title) {
         return new Promise(function (resolve) {
           const overlay = $("tag-pick-overlay");
           if (!overlay) { resolve(null); return; }
+          // 先收键盘，避免手机上底栏被挡住，看起来像「选阶」卡死
+          try {
+            const ae = document.activeElement;
+            if (ae && ae.blur) ae.blur();
+          } catch (_) {}
           function close(val) {
+            if (tagPickCloser === close) tagPickCloser = null;
             overlay.hidden = true;
             overlay.setAttribute("aria-hidden", "true");
             overlay.innerHTML = "";
             overlay.onclick = null;
             resolve(val);
           }
+          tagPickCloser = close;
           function paintStages() {
             let html = '<div class="tag-pick" role="dialog" aria-modal="true">';
             html += "<h3>" + escapeHtml(title || "存到哪一阶？") + "</h3>";
             html += '<p class="hint-line">先选大标签阶1～阶10，再选小标签</p>';
-            html += '<div class="tag-list">';
+            html += '<div class="tag-list is-stages">';
             for (let i = 1; i <= STAGE_COUNT; i++) {
               const k = String(i);
               html += '<button type="button" data-pick-stage="' + k + '">' + stageLabel(k) +
@@ -1717,12 +1739,18 @@
         return uniq[0] || "";
       }
       function fetchJsonTimed(url, ms) {
+        const wait = ms || 2500;
         const ctrl = typeof AbortController !== "undefined" ? new AbortController() : null;
-        const timer = setTimeout(function () { if (ctrl) try { ctrl.abort(); } catch (_) {} }, ms || 2500);
-        return fetch(url, ctrl ? { signal: ctrl.signal } : undefined)
+        const timer = setTimeout(function () { if (ctrl) try { ctrl.abort(); } catch (_) {} }, wait);
+        const req = fetch(url, ctrl ? { signal: ctrl.signal } : undefined)
           .then(function (res) { return res.ok ? res.json() : null; })
           .catch(function () { return null; })
           .then(function (data) { clearTimeout(timer); return data; });
+        // 旧 WebView 可能不理 abort：再用 race 兜底，避免查词一直转
+        const cap = new Promise(function (resolve) {
+          setTimeout(function () { resolve(null); }, wait + 200);
+        });
+        return Promise.race([req, cap]);
       }
       /** Datamuse ARPAbet → 简易 IPA（外网词典常返回空 phonetics 时兜底） */
       function arpaToIpa(pron) {
@@ -1765,6 +1793,15 @@
         return "";
       }
       async function lookupWord(word) {
+        const q = String(word || "").trim().toLowerCase();
+        if (!q) throw new Error("empty");
+        const run = lookupWordInner(q);
+        const cap = new Promise(function (_, reject) {
+          setTimeout(function () { reject(new Error("lookup-timeout")); }, 8000);
+        });
+        return Promise.race([run, cap]);
+      }
+      async function lookupWordInner(word) {
         const q = String(word || "").trim().toLowerCase();
         if (!q) throw new Error("empty");
         const local = localLexHit(q) || {};
@@ -3267,6 +3304,8 @@
         });
       }
       function forceCloseBlockingOverlays() {
+        // 关掉选阶层时必须结束 Promise，否则按钮会一直停在「选阶 1/1」
+        dismissTagPick(null);
         const pick = $("tag-pick-overlay");
         if (pick) {
           pick.hidden = true;
@@ -3433,7 +3472,7 @@
               toast("「" + en + "」查词失败，跳过");
               continue;
             }
-            if (btn) btn.textContent = "选阶 " + (i + 1) + "/" + words.length;
+            if (btn) btn.textContent = "请选存放 " + (i + 1) + "/" + words.length;
             const title = words.length > 1
               ? ("第" + (i + 1) + "/" + words.length + "个「" + hit.en + "」存到哪？")
               : ("「" + hit.en + "」存到哪？");
@@ -4688,7 +4727,11 @@
 
       bindNoteSyncUiOnce();
       forceCloseBlockingOverlays();
-      window.addEventListener("pageshow", function () { forceCloseBlockingOverlays(); });
+      window.addEventListener("pageshow", function (ev) {
+        // 普通进页才清遮罩；bfcache 恢复时若正在选阶，不要把 Promise 掐死成「假卡住」
+        if (ev && ev.persisted) return;
+        forceCloseBlockingOverlays();
+      });
       document.addEventListener("keydown", function (e) {
         if (e.key !== "Escape") return;
         const pick = $("tag-pick-overlay");
