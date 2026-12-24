@@ -2,29 +2,8 @@
   "v": 1,
   "type": "fuxi-yingyu-notes",
   "syncVer": 8,
-  "exportedAt": "2026-12-24T14:26:57.237Z",
+  "exportedAt": "2026-12-24T14:39:50.512Z",
   "notes": [
-    {
-      "id": "nmx8y12aj",
-      "kind": "word",
-      "en": "beautiful",
-      "zh": "美丽的",
-      "ipa": "/ˈbjuːtɪfl/",
-      "xieyin": "",
-      "pos": "形容词",
-      "level": "mid",
-      "levelNote": "小学高频",
-      "reply": "",
-      "explain": "",
-      "ex": "",
-      "src": "",
-      "audioUs": "https://ssl.gstatic.com/dictionary/static/sounds/20200429/beautiful--_us_1.mp3",
-      "audioUk": "",
-      "stage": "2",
-      "tag": "家具",
-      "mark": 0,
-      "at": 1796386313179
-    },
     {
       "id": "nmx7rdccg",
       "kind": "word",
@@ -1053,6 +1032,27 @@
       "tag": "",
       "mark": 0,
       "at": 1796093385752
+    },
+    {
+      "id": "nmx8y12aj",
+      "kind": "word",
+      "en": "beautiful",
+      "zh": "美丽的",
+      "ipa": "/ˈbjuːtɪfl/",
+      "xieyin": "",
+      "pos": "形容词",
+      "level": "mid",
+      "levelNote": "小学高频",
+      "reply": "",
+      "explain": "",
+      "ex": "",
+      "src": "",
+      "audioUs": "https://ssl.gstatic.com/dictionary/static/sounds/20200429/beautiful--_us_1.mp3",
+      "audioUk": "",
+      "stage": "2",
+      "tag": "家具",
+      "mark": 0,
+      "at": 1796386313179
     }
   ],
   "tags": [
