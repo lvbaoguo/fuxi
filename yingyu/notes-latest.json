@@ -1,8 +1,8 @@
 {
   "v": 1,
   "type": "fuxi-yingyu-notes",
-  "syncVer": 8,
-  "exportedAt": "2026-12-24T14:39:53.089Z",
+  "syncVer": 9,
+  "exportedAt": "2026-12-24T14:40:27.085Z",
   "notes": [
     {
       "id": "nmx7rdccg",
@@ -100,14 +100,14 @@
       "levelNote": "大学四级",
       "reply": "",
       "explain": "",
-      "ex": "",
+      "ex": "哈哈",
       "src": "",
       "audioUs": "https://ssl.gstatic.com/dictionary/static/sounds/20200429/fridge--_us_1.mp3",
       "audioUk": "",
       "stage": "2",
       "tag": "家具",
       "mark": 0,
-      "at": 1796385648748
+      "at": 1798123218188
     },
     {
       "id": "nmx7qk0aw",
