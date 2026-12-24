@@ -1,14 +1,35 @@
 {
   "v": 1,
   "type": "fuxi-yingyu-notes",
-  "syncVer": 7,
-  "exportedAt": "2026-12-04T02:52:32.270Z",
+  "syncVer": 8,
+  "exportedAt": "2026-12-24T14:26:54.032Z",
   "notes": [
+    {
+      "id": "nmx8y12aj",
+      "kind": "word",
+      "en": "beautiful",
+      "zh": "美丽的",
+      "ipa": "/ˈbjuːtɪfl/",
+      "xieyin": "",
+      "pos": "形容词",
+      "level": "mid",
+      "levelNote": "小学高频",
+      "reply": "",
+      "explain": "",
+      "ex": "",
+      "src": "",
+      "audioUs": "https://ssl.gstatic.com/dictionary/static/sounds/20200429/beautiful--_us_1.mp3",
+      "audioUk": "",
+      "stage": "2",
+      "tag": "家具",
+      "mark": 0,
+      "at": 1796386313179
+    },
     {
       "id": "nmx7rdccg",
       "kind": "word",
       "en": "apartment",
-      "zh": "房间",
+      "zh": "房间，公寓",
       "ipa": "/ә'pɑ:tmәnt/",
       "xieyin": "",
       "pos": "名词",
@@ -20,9 +41,10 @@
       "src": "",
       "audioUs": "https://ssl.gstatic.com/dictionary/static/sounds/20200429/apartment--_us_1.mp3",
       "audioUk": "",
-      "tag": "第2阶段",
+      "stage": "2",
+      "tag": "家具",
       "mark": 0,
-      "at": 1796314662592
+      "at": 1798030742452
     },
     {
       "id": "nmx7r7lsb",
@@ -40,7 +62,8 @@
       "src": "",
       "audioUs": "https://ssl.gstatic.com/dictionary/static/sounds/20200429/near--_us_1.mp3",
       "audioUk": "",
-      "tag": "第2阶段",
+      "stage": "2",
+      "tag": "",
       "mark": 0,
       "at": 1796314394891
     },
@@ -48,7 +71,7 @@
       "id": "nmx7r4me1",
       "kind": "word",
       "en": "wallet",
-      "zh": "皮夹；钱包",
+      "zh": "皮夹",
       "ipa": "/'wɒlit/",
       "xieyin": "沃勒特",
       "pos": "名词",
@@ -60,9 +83,10 @@
       "src": "",
       "audioUs": "https://ssl.gstatic.com/dictionary/static/sounds/20200429/wallet--_us_1.mp3",
       "audioUk": "",
-      "tag": "第2阶段",
+      "stage": "2",
+      "tag": "家具",
       "mark": 0,
-      "at": 1796314446223
+      "at": 1798030798594
     },
     {
       "id": "nmx7r48p2",
@@ -80,7 +104,8 @@
       "src": "",
       "audioUs": "https://dict.youdao.com/dictvoice?audio=seeyoulater&type=2",
       "audioUk": "",
-      "tag": "第2阶段",
+      "stage": "2",
+      "tag": "",
       "mark": 0,
       "at": 1796314237958
     },
@@ -100,9 +125,10 @@
       "src": "",
       "audioUs": "https://ssl.gstatic.com/dictionary/static/sounds/20200429/fridge--_us_1.mp3",
       "audioUk": "",
-      "tag": "第2阶段",
+      "stage": "2",
+      "tag": "家具",
       "mark": 0,
-      "at": 1796313354672
+      "at": 1796385648748
     },
     {
       "id": "nmx7qk0aw",
@@ -120,7 +146,8 @@
       "src": "",
       "audioUs": "https://dict.youdao.com/dictvoice?audio=haveaseat&type=2",
       "audioUk": "",
-      "tag": "第2阶段",
+      "stage": "2",
+      "tag": "",
       "mark": 0,
       "at": 1796313293960
     },
@@ -140,9 +167,10 @@
       "src": "",
       "audioUs": "https://ssl.gstatic.com/dictionary/static/sounds/oxford/bathroom--_us_1.mp3",
       "audioUk": "",
-      "tag": "第2阶段",
+      "stage": "2",
+      "tag": "家具",
       "mark": 0,
-      "at": 1796313144104
+      "at": 1796385650473
     },
     {
       "id": "nmx7q9xac",
@@ -160,9 +188,10 @@
       "src": "",
       "audioUs": "https://dict.youdao.com/dictvoice?audio=couch&type=2",
       "audioUk": "",
-      "tag": "第2阶段",
+      "stage": "2",
+      "tag": "家具",
       "mark": 0,
-      "at": 1796312949378
+      "at": 1796385680733
     },
     {
       "id": "nmx7q98ne",
@@ -180,9 +209,10 @@
       "src": "",
       "audioUs": "https://ssl.gstatic.com/dictionary/static/sounds/20200429/table--_us_1.mp3",
       "audioUk": "",
-      "tag": "第2阶段",
+      "stage": "2",
+      "tag": "家具",
       "mark": 0,
-      "at": 1796312791562
+      "at": 1796385652739
     },
     {
       "id": "nmx6vtnzq",
@@ -200,9 +230,10 @@
       "src": "",
       "audioUs": "https://ssl.gstatic.com/dictionary/static/sounds/20200429/kitchen--_us_1.mp3",
       "audioUk": "",
-      "tag": "第2阶段",
+      "stage": "2",
+      "tag": "家具",
       "mark": 0,
-      "at": 1796261730703
+      "at": 1796385679761
     },
     {
       "id": "nmx6vrj2h",
@@ -220,9 +251,10 @@
       "src": "",
       "audioUs": "https://dict.youdao.com/dictvoice?audio=livingroom&type=2",
       "audioUk": "",
-      "tag": "第2阶段",
+      "stage": "2",
+      "tag": "家具",
       "mark": 0,
-      "at": 1796261632428
+      "at": 1796385655939
     },
     {
       "id": "nmx4ume5a",
@@ -240,7 +272,8 @@
       "src": "",
       "audioUs": "https://ssl.gstatic.com/dictionary/static/sounds/20200429/expensive--_us_1.mp3",
       "audioUk": "",
-      "tag": "第2阶段",
+      "stage": "2",
+      "tag": "",
       "mark": 0,
       "at": 1796261655341
     },
@@ -250,7 +283,7 @@
       "en": "nervous",
       "zh": "紧张的",
       "ipa": "/ˈnɜːvəs/",
-      "xieyin": "衲沃斯",
+      "xieyin": "衲儿沃儿期斯",
       "pos": "形容词",
       "level": "high",
       "levelNote": "初中常见",
@@ -260,9 +293,10 @@
       "src": "",
       "audioUs": "https://ssl.gstatic.com/dictionary/static/sounds/20200429/nervous--_us_1.mp3",
       "audioUk": "",
-      "tag": "第2阶段",
+      "stage": "2",
+      "tag": "",
       "mark": 0,
-      "at": 1796137566400
+      "at": 1798030989235
     },
     {
       "id": "nmx4trqu3",
@@ -280,7 +314,8 @@
       "src": "",
       "audioUs": "https://ssl.gstatic.com/dictionary/static/sounds/20200429/favorite--_us_1.mp3",
       "audioUk": "",
-      "tag": "第2阶段",
+      "stage": "2",
+      "tag": "",
       "mark": 0,
       "at": 1796137339211
     },
@@ -300,9 +335,10 @@
       "src": "",
       "audioUs": "https://ssl.gstatic.com/dictionary/static/sounds/20200429/supermarket--_us_1.mp3",
       "audioUk": "",
-      "tag": "第2阶段",
+      "stage": "2",
+      "tag": "家具",
       "mark": 0,
-      "at": 1796136841918
+      "at": 1796385658256
     },
     {
       "id": "nmx4tgmiy",
@@ -320,9 +356,10 @@
       "src": "",
       "audioUs": "https://ssl.gstatic.com/dictionary/static/sounds/oxford/shopping--_us_1.mp3",
       "audioUk": "",
-      "tag": "第2阶段",
+      "stage": "2",
+      "tag": "家具",
       "mark": 0,
-      "at": 1796136812004
+      "at": 1796385659472
     },
     {
       "id": "nmx3esyyq",
@@ -340,9 +377,10 @@
       "src": "",
       "audioUs": "https://ssl.gstatic.com/dictionary/static/sounds/20200429/cheap--_us_1.mp3",
       "audioUk": "",
-      "tag": "第2阶段",
+      "stage": "2",
+      "tag": "家具",
       "mark": 0,
-      "at": 1796135790580
+      "at": 1796385661990
     },
     {
       "id": "nmx3ehci0",
@@ -360,9 +398,10 @@
       "src": "",
       "audioUs": "https://ssl.gstatic.com/dictionary/static/sounds/20200429/sale--_us_1.mp3",
       "audioUk": "",
-      "tag": "第2阶段",
+      "stage": "2",
+      "tag": "家具",
       "mark": 0,
-      "at": 1796136591594
+      "at": 1796385660665
     },
     {
       "id": "nmx3e9sop",
@@ -380,7 +419,8 @@
       "src": "",
       "audioUs": "https://dict.youdao.com/dictvoice?audio=closed&type=2",
       "audioUk": "",
-      "tag": "第2阶段",
+      "stage": "2",
+      "tag": "",
       "mark": 0,
       "at": 1796051137653
     },
@@ -400,9 +440,10 @@
       "src": "",
       "audioUs": "https://ssl.gstatic.com/dictionary/static/sounds/20200429/store--_us_1.mp3",
       "audioUk": "",
-      "tag": "第2阶段",
+      "stage": "2",
+      "tag": "家具",
       "mark": 0,
-      "at": 1796050541394
+      "at": 1796385663057
     },
     {
       "id": "nmwyxvoni",
@@ -420,7 +461,8 @@
       "src": "",
       "audioUs": "https://ssl.gstatic.com/dictionary/static/sounds/20200429/enough--_us_1.mp3",
       "audioUk": "",
-      "tag": "第2阶段",
+      "stage": "2",
+      "tag": "",
       "mark": 0,
       "at": 1796137622388
     },
@@ -440,9 +482,10 @@
       "src": "",
       "audioUs": "https://ssl.gstatic.com/dictionary/static/sounds/oxford/outside--_us_1.mp3",
       "audioUk": "",
-      "tag": "第2阶段",
+      "stage": "2",
+      "tag": "天气",
       "mark": 0,
-      "at": 1795656964454
+      "at": 1798030856140
     },
     {
       "id": "nmwwvr2uf",
@@ -460,7 +503,8 @@
       "src": "",
       "audioUs": "https://ssl.gstatic.com/dictionary/static/sounds/20200429/anything--_us_1.mp3",
       "audioUk": "",
-      "tag": "第2阶段",
+      "stage": "2",
+      "tag": "",
       "mark": 0,
       "at": 1795656893991
     },
@@ -480,7 +524,8 @@
       "src": "",
       "audioUs": "https://ssl.gstatic.com/dictionary/static/sounds/20200429/again--_us_1.mp3",
       "audioUk": "",
-      "tag": "第2阶段",
+      "stage": "2",
+      "tag": "",
       "mark": 0,
       "at": 1795270789241
     },
@@ -500,9 +545,10 @@
       "src": "",
       "audioUs": "https://ssl.gstatic.com/dictionary/static/sounds/20200429/foggy--_us_1.mp3",
       "audioUk": "",
-      "tag": "第2阶段",
+      "stage": "2",
+      "tag": "天气",
       "mark": 0,
-      "at": 1795319453469
+      "at": 1798030845064
     },
     {
       "id": "nmwiz5ck2",
@@ -520,7 +566,8 @@
       "src": "",
       "audioUs": "https://ssl.gstatic.com/dictionary/static/sounds/20200429/cat--_us_1.mp3",
       "audioUk": "",
-      "tag": "第1阶段",
+      "stage": "1",
+      "tag": "",
       "mark": 0,
       "at": 1796093377393
     },
@@ -540,9 +587,10 @@
       "src": "",
       "audioUs": "https://ssl.gstatic.com/dictionary/static/sounds/20200429/sweater--_us_1.mp3",
       "audioUk": "",
-      "tag": "第2阶段",
+      "stage": "2",
+      "tag": "天气",
       "mark": 0,
-      "at": 1794721748628
+      "at": 1798030852180
     },
     {
       "id": "nmwhekuy0",
@@ -560,9 +608,10 @@
       "src": "",
       "audioUs": "https://ssl.gstatic.com/dictionary/static/sounds/20200429/scarf--_us_1.mp3",
       "audioUk": "",
-      "tag": "第2阶段",
+      "stage": "2",
+      "tag": "天气",
       "mark": 0,
-      "at": 1794721243707
+      "at": 1798030945716
     },
     {
       "id": "nmwhdpq1t",
@@ -580,9 +629,10 @@
       "src": "",
       "audioUs": "https://ssl.gstatic.com/dictionary/static/sounds/20200429/windy--_us_1.mp3",
       "audioUk": "",
-      "tag": "第2阶段",
+      "stage": "2",
+      "tag": "天气",
       "mark": 0,
-      "at": 1794719635428
+      "at": 1798030850474
     },
     {
       "id": "nmwgd11o2",
@@ -600,7 +650,8 @@
       "src": "",
       "audioUs": "https://ssl.gstatic.com/dictionary/static/sounds/20200429/cloudy--_us_1.mp3",
       "audioUk": "",
-      "tag": "第1阶段",
+      "stage": "1",
+      "tag": "",
       "mark": 0,
       "at": 1796093381234
     },
@@ -620,9 +671,10 @@
       "src": "",
       "audioUs": "https://ssl.gstatic.com/dictionary/static/sounds/oxford/hat--_us_1.mp3",
       "audioUk": "",
-      "tag": "第2阶段",
+      "stage": "2",
+      "tag": "天气",
       "mark": 0,
-      "at": 1794721987755
+      "at": 1798030854057
     },
     {
       "id": "nmwfv886m",
@@ -640,9 +692,10 @@
       "src": "",
       "audioUs": "https://ssl.gstatic.com/dictionary/static/sounds/20200429/rainy--_us_1.mp3",
       "audioUk": "",
-      "tag": "第2阶段",
+      "stage": "2",
+      "tag": "天气",
       "mark": 0,
-      "at": 1794744669989
+      "at": 1798030846890
     },
     {
       "id": "nmwfu99ek",
@@ -660,7 +713,8 @@
       "src": "",
       "audioUs": "https://ssl.gstatic.com/dictionary/static/sounds/20200429/dinner--_us_1.mp3",
       "audioUk": "",
-      "tag": "第1阶段",
+      "stage": "1",
+      "tag": "",
       "mark": 0,
       "at": 1796093373337
     },
@@ -680,7 +734,8 @@
       "src": "",
       "audioUs": "https://ssl.gstatic.com/dictionary/static/sounds/20200429/lunch--_us_1.mp3",
       "audioUk": "",
-      "tag": "第1阶段",
+      "stage": "1",
+      "tag": "",
       "mark": 0,
       "at": 1796093371521
     },
@@ -700,7 +755,8 @@
       "src": "",
       "audioUs": "https://ssl.gstatic.com/dictionary/static/sounds/20200429/breakfast--_us_1.mp3",
       "audioUk": "",
-      "tag": "第1阶段",
+      "stage": "1",
+      "tag": "",
       "mark": 0,
       "at": 1796093375104
     },
@@ -720,7 +776,8 @@
       "src": "",
       "audioUs": "https://ssl.gstatic.com/dictionary/static/sounds/20200429/carrot--_us_1.mp3",
       "audioUk": "",
-      "tag": "第1阶段",
+      "stage": "1",
+      "tag": "",
       "mark": 0,
       "at": 1796093369810
     },
@@ -740,7 +797,8 @@
       "src": "",
       "audioUs": "https://dictionary.cambridge.org/media/english/us_pron/f/fin/finge/finger.mp3",
       "audioUk": "",
-      "tag": "第1阶段",
+      "stage": "1",
+      "tag": "",
       "mark": 0,
       "at": 1796093368299
     },
@@ -760,7 +818,8 @@
       "src": "",
       "audioUs": "https://ssl.gstatic.com/dictionary/static/sounds/oxford/touch--_us_1.mp3",
       "audioUk": "",
-      "tag": "第1阶段",
+      "stage": "1",
+      "tag": "",
       "mark": 0,
       "at": 1796093366689
     },
@@ -780,7 +839,8 @@
       "src": "",
       "audioUs": "https://ssl.gstatic.com/dictionary/static/sounds/20200429/mouth--_us_1.mp3",
       "audioUk": "",
-      "tag": "第1阶段",
+      "stage": "1",
+      "tag": "",
       "mark": 0,
       "at": 1796093361034
     },
@@ -800,7 +860,8 @@
       "src": "",
       "audioUs": "https://ssl.gstatic.com/dictionary/static/sounds/20200429/ruler--_us_1.mp3",
       "audioUk": "",
-      "tag": "第1阶段",
+      "stage": "1",
+      "tag": "",
       "mark": 0,
       "at": 1796093358810
     },
@@ -820,7 +881,8 @@
       "src": "",
       "audioUs": "https://ssl.gstatic.com/dictionary/static/sounds/20200429/pencil--_us_1.mp3",
       "audioUk": "",
-      "tag": "第1阶段",
+      "stage": "1",
+      "tag": "",
       "mark": 0,
       "at": 1796093363266
     },
@@ -840,9 +902,10 @@
       "src": "",
       "audioUs": "https://dictionary.cambridge.org/media/english/us_pron/w/wea/weath/weather.mp3",
       "audioUk": "",
-      "tag": "第2阶段",
+      "stage": "2",
+      "tag": "天气",
       "mark": 0,
-      "at": 1794744639114
+      "at": 1798030848607
     },
     {
       "id": "nmweydvj0",
@@ -860,7 +923,8 @@
       "src": "",
       "audioUs": "https://dictionary.cambridge.org/media/english/us_pron/s/sun/sunny/sunny.mp3",
       "audioUk": "",
-      "tag": "第1阶段",
+      "stage": "1",
+      "tag": "",
       "mark": 0,
       "at": 1796093395657
     },
@@ -880,7 +944,8 @@
       "src": "",
       "audioUs": "https://ssl.gstatic.com/dictionary/static/sounds/20200429/jacket--_us_1.mp3",
       "audioUk": "https://ssl.gstatic.com/dictionary/static/sounds/oxford/jacket--_gb_1.mp3",
-      "tag": "第1阶段",
+      "stage": "1",
+      "tag": "",
       "mark": 0,
       "at": 1796093379073
     },
@@ -900,7 +965,8 @@
       "src": "",
       "audioUs": "https://dictionary.cambridge.org/media/english/us_pron/s/sea/seat_/seat.mp3",
       "audioUk": "https://ssl.gstatic.com/dictionary/static/sounds/20200429/seat--_gb_1.mp3",
-      "tag": "第1阶段",
+      "stage": "1",
+      "tag": "",
       "mark": 0,
       "at": 1796093355154
     },
@@ -920,7 +986,8 @@
       "src": "",
       "audioUs": "https://ssl.gstatic.com/dictionary/static/sounds/20200429/gate--_us_1.mp3",
       "audioUk": "https://ssl.gstatic.com/dictionary/static/sounds/20200429/gate--_gb_1.mp3",
-      "tag": "第1阶段",
+      "stage": "1",
+      "tag": "",
       "mark": 0,
       "at": 1796093356978
     },
@@ -940,7 +1007,8 @@
       "src": "",
       "audioUs": "https://dictionary.cambridge.org/media/english/us_pron/c/cus/custo/customs.mp3",
       "audioUk": "https://ssl.gstatic.com/dictionary/static/sounds/20200429/customs--_gb_1.mp3",
-      "tag": "第1阶段",
+      "stage": "1",
+      "tag": "",
       "mark": 0,
       "at": 1796093364889
     },
@@ -960,7 +1028,8 @@
       "src": "",
       "audioUs": "https://ssl.gstatic.com/dictionary/static/sounds/20200429/passport--_us_1.mp3",
       "audioUk": "https://ssl.gstatic.com/dictionary/static/sounds/20200429/passport--_gb_1.mp3",
-      "tag": "第1阶段",
+      "stage": "1",
+      "tag": "",
       "mark": 0,
       "at": 1796093383097
     },
@@ -980,14 +1049,30 @@
       "src": "",
       "audioUs": "https://dictionary.cambridge.org/media/english/us_pron/t/tig/tiger/tiger.mp3",
       "audioUk": "https://ssl.gstatic.com/dictionary/static/sounds/20200429/tiger--_gb_1.mp3",
-      "tag": "第1阶段",
+      "stage": "1",
+      "tag": "",
       "mark": 0,
       "at": 1796093385752
     }
   ],
   "tags": [
     "语句",
-    "第2阶段",
-    "第1阶段"
-  ]
+    "家具",
+    "天气"
+  ],
+  "stages": {
+    "1": [],
+    "2": [
+      "家具",
+      "天气"
+    ],
+    "3": [],
+    "4": [],
+    "5": [],
+    "6": [],
+    "7": [],
+    "8": [],
+    "9": [],
+    "10": []
+  }
 }
